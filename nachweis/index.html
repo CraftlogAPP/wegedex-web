@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Lese-Link-Ansicht: privat, nie in Suchmaschinen; Token steht hinter # (geht nie an einen Server-Log) -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Kontrollnachweis · WegeDex</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <meta name="theme-color" content="#0E1114" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)" />
+  <style>
+    @font-face { font-family: 'Inter'; src: url('../assets/inter-latin-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+    :root {
+      --bg: #F4F5F7; --surface: #FFFFFF; --soft: #F0F2F5; --ink: #12161B; --muted: #5B6470; --border: #DDE1E6;
+      --accent: #B45309; --accent-soft: #FEF3C7; --green: #047857; --green-soft: #D1FAE5;
+      --amber: #C2410C; --amber-soft: #FFEDD5; --red: #DC2626; --red-soft: #FEE2E2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E1114; --surface: #161A1F; --soft: #1D2228; --ink: #ECEFF3; --muted: #9AA3AE; --border: #2A3038;
+        --accent: #FBBF24; --accent-soft: #3A2E0E; --green: #34D399; --green-soft: #0F3326;
+        --amber: #FB923C; --amber-soft: #3B200C; --red: #F87171; --red-soft: #3B1618;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px calc(40px + env(safe-area-inset-bottom)); }
+    header.top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    header.top .brand { width: 40px; height: 40px; border-radius: 12px; flex: none; }
+    header.top .org { font-weight: 800; font-size: 15px; }
+    header.top .kind { color: var(--muted); font-size: 13px; }
+    h1 { font-size: clamp(24px, 6vw, 32px); line-height: 1.15; margin: 4px 0 4px; letter-spacing: -0.01em; }
+    .addr { color: var(--muted); margin: 0 0 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; }
+    h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 26px 2px 10px; font-weight: 800; }
+    .si { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
+    .si:first-child { border-top: 0; }
+    .si .n { font-weight: 700; } .si .c { color: var(--muted); font-size: 13px; grid-column: 1; }
+    .pill { grid-row: 1 / span 2; grid-column: 2; font-weight: 800; font-size: 14px; padding: 5px 11px; border-radius: 999px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @media (max-width: 520px) { .si { grid-template-columns: 1fr; } .si .c { grid-row: 2; } .si .pill { grid-row: 3; grid-column: 1; justify-self: start; margin-top: 4px; } }
+    .ok { background: var(--green-soft); color: var(--green); } .open { background: var(--amber-soft); color: var(--amber); }
+    .bad { background: var(--red-soft); color: var(--red); } .neutral { background: var(--soft); color: var(--muted); }
+    .zst { display: flex; align-items: center; gap: 14px; }
+    .zst .big { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; font-weight: 900; flex: none; }
+    .zst .l { font-weight: 800; } .zst .m { color: var(--muted); font-size: 14px; }
+    .hist { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .hist span { font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+    .day { font-weight: 800; margin: 18px 2px 8px; font-size: 15px; }
+    .op { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+    .op:first-of-type { border-top: 0; }
+    .op .t { font-weight: 800; font-variant-numeric: tabular-nums; }
+    .op .s { font-weight: 700; }
+    .op .m, .def .m { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 2px; }
+    .op .note { font-size: 14px; margin-top: 4px; }
+    .op.canceled .s, .op.canceled .t { text-decoration: line-through; color: var(--muted); }
+    .tag { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .tag.red { background: var(--red-soft); color: var(--red); } .tag.amber { background: var(--amber-soft); color: var(--amber); }
+    .tag.green { background: var(--green-soft); color: var(--green); } .tag.grey { background: var(--soft); color: var(--muted); }
+    .def { padding: 12px 0 12px 12px; border-top: 1px solid var(--border); border-left: 4px solid var(--c, var(--border)); margin-left: -4px; }
+    .def:first-child { border-top: 0; }
+    .def .x { font-weight: 700; } .def .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+    .photos { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .photos img { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; background: var(--soft); cursor: zoom-in; }
+    .photos .cap { width: 100%; font-size: 12px; color: var(--muted); font-weight: 700; }
+    details summary { cursor: pointer; font-weight: 700; color: var(--accent); padding: 6px 2px; }
+    .empty { color: var(--muted); padding: 6px 0; margin: 0; }
+    .state { text-align: center; padding: 60px 16px; }
+    .state h1 { font-size: 24px; } .state p { color: var(--muted); max-width: 460px; margin: 8px auto; }
+    .foot { color: var(--muted); font-size: 13px; text-align: center; margin-top: 30px; line-height: 1.6; }
+    .foot a { color: var(--accent); }
+    .more { display: block; width: 100%; margin-top: 8px; border: 1px solid var(--border); background: var(--soft); color: var(--ink); font: inherit; font-weight: 700; padding: 12px; border-radius: 12px; cursor: pointer; }
+    .demo { background: var(--accent-soft); color: var(--accent); border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+    dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 92vh; }
+    dialog::backdrop { background: rgba(0,0,0,.85); }
+    dialog img { max-width: 96vw; max-height: 88vh; border-radius: 10px; display: block; }
+    .skel { height: 18px; border-radius: 8px; background: var(--soft); margin: 10px 0; animation: pulse 1.2s infinite ease-in-out; }
+    @keyframes pulse { 50% { opacity: .5; } }
+    @media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="wrap" id="app" aria-live="polite">
+    <div class="skel" style="width:40%"></div><div class="skel" style="width:70%;height:30px"></div><div class="skel"></div><div class="skel"></div>
+  </main>
+  <dialog id="zoom"><img alt="Foto groß" /></dialog>
+
+  <script>
+  // WegeDex — Lese-Link-Ansicht (z. B. fürs Gemeindeamt). Liest per Supabase-RPC share_link_view(p_token) — ohne Konto.
+  // Vertrag: WegeDex/supabase/schema.sql (share_link_view: property.kind, operations[].condition/run, defects[].category/
+  // severity/secured/due_on/resolved_photos, checkpoints[] mit last_done/next_due). Personen nur „Vorname + Anfangsbuchstabe“,
+  // keine Koordinaten (liefert der Server so). Beim Veröffentlichen die drei Platzhalter ersetzen (anon-Key ist öffentlich,
+  // RLS/RPC schützen die Daten). Solange sie stehen: Beispiel-Ansicht. Fotos: privat; nur über PHOTO_FN (Edge Function
+  // nachweis-fotos, signiert nach share_link_photo_allowed), sonst nur die Anzahl.
+  const SUPABASE_URL = '__SUPABASE_URL__';   // z. B. https://<ref>.supabase.co
+  const SUPABASE_ANON = '__SUPABASE_ANON__';
+  const PHOTO_FN = '';                       // z. B. https://<ref>.supabase.co/functions/v1/nachweis-fotos
+
+  const $app = document.getElementById('app');
+  const token = decodeURIComponent((location.hash || '').replace(/^#/, '').trim());
+  const configured = !SUPABASE_URL.startsWith('__');
+  const TZ = 'Europe/Berlin';
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtDay = (iso) => new Intl.DateTimeFormat('de-DE', { timeZone: TZ, weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(iso));
+  const fmtTime = (iso) => new Intl.DateTimeFormat('de-DE', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+  const fmtDate = (d) => { const [y, m, t] = String(d).slice(0, 10).split('-'); return `${t}.${m}.${y}`; };
+  // Berliner Kalendertag JJJJ-MM-TT (nie toISOString — das wäre der UTC-Tag)
+  const dayKey = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
+  const today = dayKey(new Date().toISOString());
+
+  // Bezeichnungen wie in der App (mobile/src/types.ts, lib/turnus.ts)
+  const KIND = { road: 'Straße', footpath: 'Gehweg', cycleway: 'Radweg', farm_road: 'Güterweg', bridge: 'Brücke / Steg', square: 'Platz / Parkplatz', other: 'Sonstiges' };
+  const CAT = { pothole: 'Schlagloch', crack: 'Riss / Setzung', drain: 'Kanaldeckel / Einlauf', shoulder: 'Bankett', sign: 'Verkehrszeichen', vegetation: 'Bewuchs / Sicht', railing: 'Geländer', other: 'Sonstiges' };
+  const SEV = { danger: ['Gefahr', 'red', '--red'], soon: ['Bald beheben', 'amber', '--amber'], watch: ['Beobachten', 'grey', '--border'] };
+  const COND = { A: ['Gut', 'Keine oder nur geringe Schäden', 'ok'], B: ['Schäden', 'Schäden, Nutzung nicht beeinträchtigt', 'open'], C: ['Stark beschädigt', 'Stark beschädigt, Nutzung beeinträchtigt', 'bad'] };
+  const CAD = { daily: 'Täglich', weekly: 'Wöchentlich', biweekly: 'Alle 14 Tage', monthly: 'Monatlich', on_demand: 'Nach Bedarf' };
+  const cadText = (c) => c.cadence === 'interval' && c.interval_months ? (c.interval_months === 1 ? 'Jeden Monat' : c.interval_months === 12 ? 'Jährlich' : `Alle ${c.interval_months} Monate`) : (CAD[c.cadence] || '');
+
+  function faellig(c) {
+    if (c.cadence !== 'interval' || !c.next_due) return { text: c.last_done ? `zuletzt ${fmtDate(c.last_done)}` : 'noch nicht kontrolliert', cls: 'neutral' };
+    if (c.next_due < today) return { text: `überfällig seit ${fmtDate(c.next_due)}`, cls: 'bad' };
+    if (c.next_due === today) return { text: 'heute fällig', cls: 'open' };
+    return { text: `fällig bis ${fmtDate(c.next_due)}`, cls: 'ok' };
+  }
+
+  function state(title, text) {
+    $app.innerHTML = `<div class="state"><h1>${esc(title)}</h1><p>${esc(text)}</p></div>` + foot();
+  }
+  function foot() {
+    return `<p class="foot">Kontrollnachweis erstellt mit <a href="https://wegedex.dexware.app/" rel="noopener">WegeDex</a> · ein Produkt von Dexware.<br>
+      Kontrollen und Mängel werden beim Eingang mit Serverzeit und Prüfcode versiegelt und lassen sich nicht nachträglich ändern.</p>`;
+  }
+
+  async function load() {
+    if (!token && configured) return state('Kein Link', 'Bitte den vollständigen Link aus der Nachricht öffnen.');
+    if (!configured || token === 'demo') return render(DEMO, true);
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/share_link_view`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_token: token }),
+        referrerPolicy: 'no-referrer',
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const v = await res.json();
+      if (!v || v.ok !== true) {
+        if (v && v.reason === 'revoked') return state('Link nicht mehr gültig', 'Dieser Link wurde widerrufen. Bitte frag beim Bauhof bzw. der zuständigen Stelle nach einem neuen Link.');
+        return state('Link unbekannt', 'Diesen Link gibt es nicht. Bitte prüfe, ob er vollständig kopiert wurde.');
+      }
+      render(v, false);
+    } catch (e) {
+      state('Gerade nicht erreichbar', 'Die Daten konnten nicht geladen werden. Bitte später noch einmal versuchen.');
+    }
+  }
+
+  async function signed(paths) {
+    if (!PHOTO_FN || !paths.length) return {};
+    try {
+      const res = await fetch(PHOTO_FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}` }, body: JSON.stringify({ token, paths }) });
+      return res.ok ? await res.json() : {};
+    } catch { return {}; }
+  }
+
+  let shown = 30;
+  async function render(v, demo) {
+    document.title = `${v.property?.name ?? 'Abschnitt'} · Kontrollnachweis`;
+    const ops = v.operations || [];
+    const defects = v.defects || [];
+    const cps = v.checkpoints || [];
+    const sevRank = { danger: 0, soon: 1, watch: 2 };
+    const openDef = defects.filter((d) => d.status === 'open')
+      .sort((a, b) => (sevRank[a.severity] ?? 1) - (sevRank[b.severity] ?? 1) || String(a.due_on || '9').localeCompare(String(b.due_on || '9')));
+    const doneDef = defects.filter((d) => d.status !== 'open');
+    const allPaths = [...ops.flatMap((o) => o.photos || []), ...defects.flatMap((d) => [...(d.photos || []), ...(d.resolved_photos || [])])]
+      .filter((p) => typeof p === 'string' && p.startsWith('storage:')).map((p) => p.slice(8));
+    const urls = demo ? {} : await signed([...new Set(allPaths)].slice(0, 200));
+    const photos = (list, cap) => {
+      const arr = (list || []).filter((p) => typeof p === 'string');
+      const imgs = arr.map((p) => urls[p.replace(/^storage:/, '')]).filter((u) => typeof u === 'string' && /^https:\/\//.test(u));
+      if (imgs.length) return `<div class="photos">${cap ? `<span class="cap">${esc(cap)}</span>` : ''}${imgs.map((u) => `<img src="${esc(u)}" alt="Foto" loading="lazy" />`).join('')}</div>`;
+      return arr.length ? `<span>📷 ${arr.length} ${arr.length === 1 ? 'Foto' : 'Fotos'}${cap ? ' ' + esc(cap.toLowerCase()) : ''}</span>` : '';
+    };
+
+    // Zustand: letzte nicht stornierte Kontrolle mit Zustand + Verlauf (älteste zuerst, höchstens 8)
+    const mitZustand = ops.filter((o) => !o.canceled && COND[o.condition]);
+    const letzte = mitZustand[0];
+    const zstHtml = letzte ? `
+      <div class="zst"><span class="big ${COND[letzte.condition][2]}">${esc(letzte.condition)}</span>
+        <div><div class="l">${esc(COND[letzte.condition][0])}</div>
+        <div class="m">${esc(COND[letzte.condition][1])} · bei der Kontrolle am ${esc(fmtDate(dayKey(letzte.started_at)))}</div></div></div>
+      ${mitZustand.length > 1 ? `<div class="hist" aria-label="Zustand im Verlauf">${mitZustand.slice(0, 8).reverse().map((o) =>
+        `<span class="${COND[o.condition][2]}">${esc(o.condition)} · ${esc(fmtDate(dayKey(o.started_at)).slice(0, 6))}</span>`).join('')}</div>` : ''}`
+      : '<p class="empty">Im Zeitraum noch kein Zustand erfasst.</p>';
+
+    const cpHtml = cps.length
+      ? cps.map((c) => { const f = faellig(c); const zuletzt = c.cadence === 'interval' && c.last_done ? ` · zuletzt ${fmtDate(c.last_done)}` : '';
+          return `<div class="si"><span class="n">${esc(c.name)}</span><span class="pill ${f.cls}">${esc(f.text)}</span><span class="c">${esc(cadText(c) + zuletzt)}</span></div>`; }).join('')
+      : '<p class="empty">Keine Kontrollpunkte hinterlegt.</p>';
+
+    // Kontrollen nach Berliner Tag
+    const groups = [];
+    for (const o of ops.slice(0, shown)) {
+      const k = dayKey(o.started_at);
+      let g = groups[groups.length - 1];
+      if (!g || g.k !== k) groups.push((g = { k, label: fmtDay(o.started_at), items: [] }));
+      g.items.push(o);
+    }
+    const opHtml = groups.length ? groups.map((g) => `<div class="day">${esc(g.label)}</div><div class="card">${g.items.map((o) => `
+      <div class="op ${o.canceled ? 'canceled' : ''}">
+        <div class="t">${esc(fmtTime(o.started_at))}</div>
+        <div>
+          <div class="s">${esc((o.services || []).join(' · ') || 'Kontrolle vor Ort')}</div>
+          <div class="m">
+            ${COND[o.condition] ? `<span class="tag ${COND[o.condition][2] === 'ok' ? 'green' : COND[o.condition][2] === 'open' ? 'amber' : 'red'}">Zustand ${esc(o.condition)} · ${esc(COND[o.condition][0])}</span>` : ''}
+            ${o.run ? '<span class="tag grey">Kontrollfahrt</span>' : ''}
+            ${o.by ? `<span>${esc(o.by)}</span>` : ''}
+            ${o.gps ? `<span>✓ vor Ort${o.distance_m != null ? ` (${Math.round(o.distance_m)} m vom Abschnitt)` : ''}</span>` : ''}
+            ${o.ended_at ? `<span>bis ${esc(fmtTime(o.ended_at))}</span>` : ''}
+            ${photos(o.photos)}
+            ${o.canceled ? `<span class="tag red">storniert${o.cancel_reason ? ': ' + esc(o.cancel_reason) : ''}</span>` : ''}
+          </div>
+          ${o.notes ? `<div class="note">${esc(o.notes)}</div>` : ''}
+        </div>
+      </div>`).join('')}</div>`).join('') : '<div class="card"><p class="empty">In den letzten 90 Tagen noch keine Kontrollen.</p></div>';
+
+    const fristText = (d) => {
+      if (!d.due_on || d.status !== 'open') return '';
+      if (d.due_on < today) return `<span class="tag red">Frist überschritten seit ${esc(fmtDate(d.due_on))}</span>`;
+      return `<span>Frist bis ${esc(fmtDate(d.due_on))}</span>`;
+    };
+    const sichText = (d) => d.severity !== 'danger' || d.status !== 'open' ? ''
+      : d.secured || d.secured_at ? `<span class="tag green">abgesichert${d.secured_at ? ' ' + esc(fmtDate(dayKey(d.secured_at))) : ''}</span>` : '<span class="tag red">nicht abgesichert</span>';
+    const defHtml = (list) => list.map((d) => { const s = SEV[d.severity] || SEV.soon; return `
+      <div class="def" style="--c: var(${d.status === 'open' ? s[2] : '--border'})">
+        <div class="tags"><span class="tag ${d.status === 'open' ? s[1] : 'grey'}">${esc(s[0])}</span>${d.category && d.category !== 'other' ? `<span class="tag grey">${esc(CAT[d.category] || '')}</span>` : ''}</div>
+        <div class="x">${esc(d.text || CAT[d.category] || 'Mangel')}</div>
+        <div class="m"><span>gemeldet ${esc(fmtDate(dayKey(d.created_at)))}${d.by ? ' · ' + esc(d.by) : ''}</span>${fristText(d)}${sichText(d)}
+          ${d.status !== 'open' && d.resolved_at ? `<span>behoben ${esc(fmtDate(dayKey(d.resolved_at)))}${d.resolved_note ? ': ' + esc(d.resolved_note) : ''}</span>` : ''}</div>
+        ${photos(d.photos, (d.resolved_photos || []).length ? 'Vorher' : '')}
+        ${photos(d.resolved_photos, 'Nachher')}
+      </div>`; }).join('');
+
+    const kind = KIND[v.property?.kind] || '';
+    $app.innerHTML = `
+      ${demo ? '<div class="demo">Beispiel-Ansicht mit erfundenen Daten — so sieht das Gemeindeamt den Link.</div>' : ''}
+      <header class="top">
+        <img class="brand" src="/wegedex-icon.png" alt="" onerror="this.style.display='none'" />
+        <div><div class="org">${esc(v.org?.name || '')}</div><div class="kind">Kontrollnachweis · nur lesen</div></div>
+      </header>
+      <h1>${esc(v.property?.name || 'Abschnitt')}</h1>
+      <p class="addr">${esc([kind, v.property?.address].filter(Boolean).join(' · '))}</p>
+
+      <h2>Zustand</h2>
+      <div class="card">${zstHtml}</div>
+
+      <h2>Kontrollpunkte</h2>
+      <div class="card">${cpHtml}</div>
+
+      <h2>Offene Mängel (${openDef.length})</h2>
+      <div class="card">${openDef.length ? defHtml(openDef) : '<p class="empty">Keine offenen Mängel.</p>'}</div>
+      ${doneDef.length ? `<details><summary>Behobene Mängel (${doneDef.length})</summary><div class="card">${defHtml(doneDef)}</div></details>` : ''}
+
+      <h2>Kontrollen der letzten 90 Tage</h2>
+      ${opHtml}
+      ${ops.length > shown ? `<button class="more" type="button" id="more">Ältere Kontrollen zeigen (${ops.length - shown})</button>` : ''}
+      ${foot()}`;
+    const more = document.getElementById('more');
+    if (more) more.addEventListener('click', () => { shown += 30; render(v, demo); });
+    const dlg = document.getElementById('zoom');
+    $app.querySelectorAll('.photos img').forEach((img) => img.addEventListener('click', () => { dlg.querySelector('img').src = img.src; dlg.showModal(); }));
+    dlg.onclick = () => dlg.close();
+  }
+
+  // Beispiel (#demo bzw. solange die Server-Platzhalter stehen) — gleiche Form wie share_link_view
+  const iso = (daysAgo, h, m) => { const d = new Date(); d.setDate(d.getDate() - daysAgo); d.setHours(h, m, 0, 0); return d.toISOString(); };
+  const tag = (offset) => dayKey(new Date(Date.now() + offset * 86400000).toISOString());
+  const DEMO = {
+    ok: true,
+    org: { name: 'Marktgemeinde Musterdorf · Bauhof', brand_color: '#FBBF24' },
+    property: { name: 'Steg Mühlbach', kind: 'bridge', address: 'Mühlbachweg, Musterdorf', active: true },
+    checkpoints: [
+      { name: 'Brücke / Steg – laufende Überwachung', cadence: 'interval', interval_months: 4, last_done: tag(-128), next_due: tag(-8) },
+      { name: 'Geländer & Absturzsicherung', cadence: 'interval', interval_months: 6, last_done: tag(-70), next_due: tag(112) },
+      { name: 'Kontrolle nach Starkregen', cadence: 'on_demand', interval_months: null, last_done: tag(-41), next_due: null },
+    ],
+    operations: [
+      { started_at: iso(41, 9, 5), ended_at: iso(41, 9, 20), services: ['Kontrolle nach Starkregen'], by: 'Lena K.', gps: true, distance_m: 6, condition: 'B', run: false, photos: ['storage:x/1.jpg'], notes: 'Bohle 7 gebrochen, Stelle mit Absperrband gesichert.', canceled: false },
+      { started_at: iso(70, 7, 50), ended_at: iso(70, 8, 5), services: ['Geländer & Absturzsicherung'], by: 'Tom B.', gps: true, distance_m: 4, condition: 'A', run: true, photos: [], notes: '', canceled: false },
+    ],
+    defects: [
+      { created_at: iso(41, 9, 12), category: 'other', text: 'Bohle 7 gebrochen, Stolperkante ca. 4 cm.', severity: 'danger', secured: true, secured_at: iso(41, 9, 15), due_on: tag(-41), status: 'open', by: 'Lena K.', photos: ['storage:x/2.jpg'] },
+      { created_at: iso(41, 9, 16), category: 'vegetation', text: 'Bewuchs am Ufer verdeckt die Sicht auf den Steg.', severity: 'watch', secured: null, due_on: null, status: 'open', by: 'Lena K.', photos: [] },
+      { created_at: iso(70, 8, 0), category: 'railing', text: 'Geländer am Nordende locker.', severity: 'soon', secured: null, due_on: tag(-56), status: 'done', resolved_at: iso(62, 11, 0), resolved_note: 'Schrauben nachgezogen.', by: 'Tom B.', photos: ['storage:x/3.jpg'], resolved_photos: ['storage:x/4.jpg'] },
+    ],
+  };
+
+  load();
+  window.addEventListener('hashchange', () => location.reload());
+  </script>
+</body>
+</html>
