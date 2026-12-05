@@ -96,9 +96,9 @@
   // keine Koordinaten (liefert der Server so). Beim Veröffentlichen die drei Platzhalter ersetzen (anon-Key ist öffentlich,
   // RLS/RPC schützen die Daten). Solange sie stehen: Beispiel-Ansicht. Fotos: privat; nur über PHOTO_FN (Edge Function
   // nachweis-fotos, signiert nach share_link_photo_allowed), sonst nur die Anzahl.
-  const SUPABASE_URL = '__SUPABASE_URL__';   // z. B. https://<ref>.supabase.co
-  const SUPABASE_ANON = '__SUPABASE_ANON__';
-  const PHOTO_FN = '';                       // z. B. https://<ref>.supabase.co/functions/v1/nachweis-fotos
+  const SUPABASE_URL = 'https://lusxyaeqhcdscpmdnxql.supabase.co';   // z. B. https://<ref>.supabase.co
+  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1c3h5YWVxaGNkc2NwbWRueHFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MDI5MjUsImV4cCI6MjExMjA3ODkyNX0.jRnkcne_PxJomRo4hCa3Hhjr1mW5BBLvXZjRHBo6Ges';
+  const PHOTO_FN = 'https://lusxyaeqhcdscpmdnxql.supabase.co/functions/v1/nachweis-fotos';                       // z. B. https://<ref>.supabase.co/functions/v1/nachweis-fotos
 
   const $app = document.getElementById('app');
   const token = decodeURIComponent((location.hash || '').replace(/^#/, '').trim());
