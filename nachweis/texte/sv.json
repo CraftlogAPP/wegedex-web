@@ -1,0 +1,139 @@
+{
+ "keinLink": "Ingen länk",
+ "keinLinkText": "Öppna hela länken från meddelandet.",
+ "weg": "Länken gäller inte längre",
+ "wegText": "Den här länken har återkallats. Be den som skickade den om en ny länk.",
+ "pause": "Rapporten är pausad just nu",
+ "pauseText": "Den här länken är pausad just nu. Inspektionerna är sparade, inget har raderats. Kontakta {wer}.",
+ "pauseOhne": "Den här länken är pausad just nu. Inspektionerna är sparade, inget har raderats. Kontakta den som skickade länken.",
+ "unbekannt": "Okänd länk",
+ "unbekanntText": "Den här länken finns inte. Kontrollera att hela länken har kopierats.",
+ "fehler": "Går inte att nå just nu",
+ "fehlerText": "Uppgifterna kunde inte läsas in. Försök igen senare.",
+ "fuss": "Inspektionsrapport skapad med {app} · en produkt från Dexware.",
+ "fussSiegel": "Inspektioner och brister förseglas vid mottagandet med serverns tid och en kontrollkod och kan inte ändras i efterhand.",
+ "drucken": "Skriv ut / spara som PDF",
+ "druckIos": "Som PDF: tryck på delningsikonen högst upp i utskriftsfönstret och spara i appen Filer.",
+ "druckPdf": "Som PDF: välj att spara som PDF i stället för en skrivare i utskriftsfönstret.",
+ "stand": "Läget: {zeit}",
+ "nochNicht": "inte inspekterad ännu",
+ "zuletzt": "senast {tag}",
+ "beiKontrolle": "vid inspektionen {tag}",
+ "keinZustand": "Inget skick har registrerats under perioden ännu.",
+ "keinePunkte": "Inga kontrollmoment är inlagda.",
+ "keineKontrollen": "Inga inspektioner de senaste 90 dagarna.",
+ "letzte90": "Inspektioner de senaste 90 dagarna",
+ "aeltere": "Visa äldre inspektioner ({n})",
+ "behobene": "Åtgärdade brister ({n})",
+ "bis": "till {zeit}",
+ "fristSeit": "Tidsfristen överskriden sedan {tag}",
+ "sicherAm": "säkrat {tag}",
+ "gemeldet": "rapporterad {tag}",
+ "behobenAm": "åtgärdad {tag}",
+ "vorher": "Före",
+ "nachher": "Efter",
+ "demo": "Exempelvy med påhittade uppgifter – så ser kommunkontoret länken.",
+ "fotoGross": "Stort foto",
+ "vorOrt": "på plats",
+ "titel": "Inspektionsrapport",
+ "nurLesen": "bara läsa",
+ "abschnitt": "Objekt",
+ "mangel": "Brist",
+ "zustand": "Skick",
+ "verlauf": "Skick över tid",
+ "punkte": "Kontrollmoment",
+ "offene": "Öppna brister ({n})",
+ "keineOffenen": "Inga öppna brister",
+ "ohnePunkt": "Inspektion på plats",
+ "fahrt": "Inspektionskörning",
+ "vomAbschnitt": "{m} m från objektet",
+ "storniert": "makulerad",
+ "sicher": "säkrat",
+ "nichtSicher": "inte säkrat",
+ "faelligBis": "görs senast {tag}",
+ "heute": "i dag",
+ "ueberfaellig": "försenad sedan {tag}",
+ "fristBis": "Tidsfrist till {tag}",
+ "foto": "Foto",
+ "fotos": {
+  "one": "{n} foto",
+  "other": "{n} foton"
+ },
+ "KIND": {
+  "road": "Gata / väg",
+  "footpath": "Gångväg",
+  "cycleway": "Cykelväg",
+  "farm_road": "Brukningsväg",
+  "bridge": "Bro / gångbro",
+  "square": "Torg / parkering",
+  "other": "Övrigt"
+ },
+ "CAT": {
+  "pothole": "Potthål",
+  "crack": "Spricka / sättning",
+  "drain": "Brunnslock / dagvattenbrunn",
+  "shoulder": "Stödremsa",
+  "sign": "Vägmärke",
+  "vegetation": "Växtlighet / sikt",
+  "railing": "Räcke",
+  "other": "Övrigt"
+ },
+ "SEV": {
+  "danger": "Fara",
+  "soon": "Åtgärda snart",
+  "watch": "Bevaka"
+ },
+ "COND": {
+  "A": [
+   "Bra",
+   "Inga eller bara små skador"
+  ],
+  "B": [
+   "Skador",
+   "Skador, användningen påverkas inte"
+  ],
+  "C": [
+   "Svåra skador",
+   "Svåra skador, användningen påverkas"
+  ]
+ },
+ "CAD": {
+  "daily": "Dagligen",
+  "weekly": "Varje vecka",
+  "biweekly": "Varannan vecka",
+  "monthly": "Varje månad",
+  "on_demand": "Vid behov"
+ },
+ "monate": {
+  "1": "Varje månad",
+  "12": "Varje år",
+  "one": "Varje månad",
+  "other": "{n} månaders intervall"
+ },
+ "namen": {
+  "Fahrbahn kontrollieren": "Inspektera körbana",
+  "Gehweg / Gehsteig kontrollieren": "Inspektera gångväg / trottoar",
+  "Radweg kontrollieren": "Inspektera cykelväg",
+  "Brücke / Steg – laufende Überwachung": "Bro / gångbro – löpande tillsyn",
+  "Brücke / Steg – Kontrolle": "Bro / gångbro – inspektion",
+  "Geländer & Absturzsicherung": "Räcken & fallskydd",
+  "Verkehrszeichen & Leiteinrichtungen": "Vägmärken & kantstolpar",
+  "Kanaldeckel & Einläufe": "Brunnslock & dagvattenbrunnar",
+  "Bewuchs & Sichtfelder": "Växtlighet & sikt",
+  "Straßenbeleuchtung": "Gatubelysning",
+  "Frühjahrsbegehung (Winterschäden)": "Vårinspektion till fots (vinterskador)",
+  "Kontrolle nach Unwetter": "Inspektion efter oväder",
+  "Sonstiges": "Övrigt"
+ },
+ "galerie": {
+  "one": "[Appens anmärkning: {n} foto kommer från galleriet — inte taget i appen]",
+  "other": "[Appens anmärkning: {n} foton kommer från galleriet — inte tagna i appen]"
+ },
+ "beispiel": {
+  "gemeinde": "Exempelby kommun",
+  "abschnitt": "Gångbro Kvarnbäcken",
+  "lage": "Kvarnbäcksvägen, Exempelby",
+  "notiz": "Ytan hal vid väta, planka 7 något lös.",
+  "mangel": "Planka 7 har gått av, snubbelkant ca 4 cm."
+ }
+}

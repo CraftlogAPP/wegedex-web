@@ -1,0 +1,139 @@
+{
+ "keinLink": "Nincs link",
+ "keinLinkText": "Kérjük, nyisd meg az üzenetben kapott teljes linket.",
+ "weg": "A link már nem érvényes",
+ "wegText": "Ezt a linket visszavonták. Kérj új linket attól, aki küldte.",
+ "pause": "Az igazolás jelenleg szünetel",
+ "pauseText": "Ez a link jelenleg szünetel. Az ellenőrzések mentve vannak, semmi sem törlődött. Kapcsolat: {wer}.",
+ "pauseOhne": "Ez a link jelenleg szünetel. Az ellenőrzések mentve vannak, semmi sem törlődött. Fordulj ahhoz, aki a linket küldte.",
+ "unbekannt": "Ismeretlen link",
+ "unbekanntText": "Ilyen link nem létezik. Ellenőrizd, hogy a teljes linket másoltad-e ki.",
+ "fehler": "Jelenleg nem elérhető",
+ "fehlerText": "Az adatokat nem sikerült betölteni. Próbáld újra később.",
+ "fuss": "Ellenőrzési igazolás, készült a {app}szel · a Dexware terméke.",
+ "fussSiegel": "Az ellenőrzéseket és a hibákat beérkezéskor a szerver ideje és egy ellenőrző kód zárja le, utólag nem módosíthatók.",
+ "drucken": "Nyomtatás / mentés PDF-ként",
+ "druckIos": "PDF-ként: a nyomtatási ablakban koppints felül a megosztás ikonra, és mentsd a Fájlok appba.",
+ "druckPdf": "PDF-ként: a nyomtatási ablakban nyomtató helyett válaszd a PDF-be mentést.",
+ "stand": "Állapot ekkor: {zeit}",
+ "nochNicht": "még nem ellenőrizték",
+ "zuletzt": "utoljára {tag}",
+ "beiKontrolle": "ellenőrzés napja: {tag}",
+ "keinZustand": "Ebben az időszakban még nem rögzítettek állapotot.",
+ "keinePunkte": "Nincsenek beállított ellenőrzési tételek.",
+ "keineKontrollen": "Az elmúlt 90 napban nem volt ellenőrzés.",
+ "letzte90": "Az elmúlt 90 nap ellenőrzései",
+ "aeltere": "Régebbi ellenőrzések megjelenítése ({n})",
+ "behobene": "Kijavított hibák ({n})",
+ "bis": "eddig: {zeit}",
+ "fristSeit": "Határidő túllépve, {tag} óta",
+ "sicherAm": "biztosítva: {tag}",
+ "gemeldet": "bejelentve: {tag}",
+ "behobenAm": "kijavítva: {tag}",
+ "vorher": "Javítás előtt",
+ "nachher": "Javítás után",
+ "demo": "Mintanézet kitalált adatokkal – így látja a linket az önkormányzati hivatal.",
+ "fotoGross": "Nagy fotó",
+ "vorOrt": "a helyszínen",
+ "titel": "Ellenőrzési igazolás",
+ "nurLesen": "csak olvasás",
+ "abschnitt": "Szakasz",
+ "mangel": "Hiba",
+ "zustand": "Állapot",
+ "verlauf": "Az állapot alakulása",
+ "punkte": "Ellenőrzési tételek",
+ "offene": "Nyitott hibák ({n})",
+ "keineOffenen": "Nincs nyitott hiba",
+ "ohnePunkt": "Ellenőrzés a helyszínen",
+ "fahrt": "Ellenőrző menet",
+ "vomAbschnitt": "{m} m a szakasztól",
+ "storniert": "sztornózva",
+ "sicher": "biztosítva",
+ "nichtSicher": "nincs biztosítva",
+ "faelligBis": "esedékes legkésőbb {tag}",
+ "heute": "ma esedékes",
+ "ueberfaellig": "{tag} óta lejárt",
+ "fristBis": "Határidő: {tag}",
+ "foto": "Fotó",
+ "fotos": {
+  "one": "{n} fotó",
+  "other": "{n} fotó"
+ },
+ "KIND": {
+  "road": "Út",
+  "footpath": "Járda / gyalogút",
+  "cycleway": "Kerékpárút",
+  "farm_road": "Mezőgazdasági út",
+  "bridge": "Híd / gyaloghíd",
+  "square": "Tér / parkoló",
+  "other": "Egyéb"
+ },
+ "CAT": {
+  "pothole": "Kátyú",
+  "crack": "Repedés / süllyedés",
+  "drain": "Aknafedlap / víznyelő",
+  "shoulder": "Útpadka",
+  "sign": "Jelzőtábla",
+  "vegetation": "Növényzet / rálátás",
+  "railing": "Korlát",
+  "other": "Egyéb"
+ },
+ "SEV": {
+  "danger": "Veszély",
+  "soon": "Hamarosan javítandó",
+  "watch": "Figyelendő"
+ },
+ "COND": {
+  "A": [
+   "Jó",
+   "Nincs vagy csak csekély sérülés"
+  ],
+  "B": [
+   "Sérülések",
+   "Sérülések, a használatot nem korlátozzák"
+  ],
+  "C": [
+   "Erősen sérült",
+   "Erősen sérült, a használat korlátozott"
+  ]
+ },
+ "CAD": {
+  "daily": "Naponta",
+  "weekly": "Hetente",
+  "biweekly": "Kéthetente",
+  "monthly": "Havonta",
+  "on_demand": "Szükség szerint"
+ },
+ "monate": {
+  "1": "Havonta",
+  "12": "Évente",
+  "one": "Havonta",
+  "other": "{n} havonta"
+ },
+ "namen": {
+  "Fahrbahn kontrollieren": "Úttest ellenőrzése",
+  "Gehweg / Gehsteig kontrollieren": "Járda / gyalogút ellenőrzése",
+  "Radweg kontrollieren": "Kerékpárút ellenőrzése",
+  "Brücke / Steg – laufende Überwachung": "Híd / gyaloghíd – folyamatos felügyelet",
+  "Brücke / Steg – Kontrolle": "Híd / gyaloghíd – ellenőrzés",
+  "Geländer & Absturzsicherung": "Korlát és leesés elleni védelem",
+  "Verkehrszeichen & Leiteinrichtungen": "Jelzőtáblák és vezetőoszlopok",
+  "Kanaldeckel & Einläufe": "Aknafedlapok és víznyelők",
+  "Bewuchs & Sichtfelder": "Növényzet és rálátás",
+  "Straßenbeleuchtung": "Közvilágítás",
+  "Frühjahrsbegehung (Winterschäden)": "Tavaszi bejárás (téli károk)",
+  "Kontrolle nach Unwetter": "Ellenőrzés vihar után",
+  "Sonstiges": "Egyéb"
+ },
+ "galerie": {
+  "one": "[Az app megjegyzése: {n} fotó a galériából származik — nem az appban készült]",
+  "other": "[Az app megjegyzése: {n} fotó a galériából származik — nem az appban készült]"
+ },
+ "beispiel": {
+  "gemeinde": "Mintafalva Község Önkormányzata",
+  "abschnitt": "Malom-pataki gyaloghíd",
+  "lage": "Mintafalva, Malom-patak utca",
+  "notiz": "A járófelület nedvesen csúszós, a 7. palló kissé meglazult.",
+  "mangel": "A 7. palló eltört, botlásveszélyes perem, kb. 4 cm."
+ }
+}

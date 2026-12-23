@@ -1,0 +1,139 @@
+{
+ "keinLink": "Intet link",
+ "keinLinkText": "Åbn hele linket fra beskeden.",
+ "weg": "Linket gælder ikke længere",
+ "wegText": "Dette link er tilbagekaldt. Bed den, der sendte det, om et nyt link.",
+ "pause": "Dokumentationen er sat på pause",
+ "pauseText": "Dette link er sat på pause lige nu. Inspektionerne er gemt, intet er slettet. Kontakt {wer}.",
+ "pauseOhne": "Dette link er sat på pause lige nu. Inspektionerne er gemt, intet er slettet. Kontakt den, der sendte dig linket.",
+ "unbekannt": "Ukendt link",
+ "unbekanntText": "Dette link findes ikke. Tjek, at hele linket er kopieret.",
+ "fehler": "Kan ikke nås lige nu",
+ "fehlerText": "Dataene kunne ikke indlæses. Prøv igen senere.",
+ "fuss": "Inspektionsdokumentation lavet med {app} · et produkt fra Dexware.",
+ "fussSiegel": "Inspektioner og mangler forsegles ved modtagelsen med serverens tid og en kontrolkode og kan ikke ændres bagefter.",
+ "drucken": "Udskriv / gem som PDF",
+ "druckIos": "Som PDF: tryk på deleikonet øverst i udskriftsvinduet, og gem i appen Arkiver.",
+ "druckPdf": "Som PDF: vælg at gemme som PDF i stedet for en printer i udskriftsvinduet.",
+ "stand": "Status pr.: {zeit}",
+ "nochNicht": "endnu ikke inspiceret",
+ "zuletzt": "senest {tag}",
+ "beiKontrolle": "ved inspektionen {tag}",
+ "keinZustand": "Der er endnu ikke registreret en tilstand i perioden.",
+ "keinePunkte": "Der er ikke oprettet inspektionspunkter.",
+ "keineKontrollen": "Ingen inspektioner i de seneste 90 dage.",
+ "letzte90": "Inspektioner i de seneste 90 dage",
+ "aeltere": "Vis ældre inspektioner ({n})",
+ "behobene": "Udbedrede mangler ({n})",
+ "bis": "til {zeit}",
+ "fristSeit": "Frist overskredet siden {tag}",
+ "sicherAm": "sikret {tag}",
+ "gemeldet": "indberettet {tag}",
+ "behobenAm": "udbedret {tag}",
+ "vorher": "Før udbedring",
+ "nachher": "Efter udbedring",
+ "demo": "Eksempel med opdigtede data – sådan ser forvaltningen linket.",
+ "fotoGross": "Stort foto",
+ "vorOrt": "på stedet",
+ "titel": "Inspektionsdokumentation",
+ "nurLesen": "læseadgang",
+ "abschnitt": "Strækning",
+ "mangel": "Mangel",
+ "zustand": "Tilstand",
+ "verlauf": "Tilstand over tid",
+ "punkte": "Inspektionspunkter",
+ "offene": "Åbne mangler ({n})",
+ "keineOffenen": "Ingen åbne mangler",
+ "ohnePunkt": "Inspektion på stedet",
+ "fahrt": "Inspektionskørsel",
+ "vomAbschnitt": "{m} m fra strækningen",
+ "storniert": "annulleret",
+ "sicher": "sikret",
+ "nichtSicher": "ikke sikret",
+ "faelligBis": "inspiceres senest {tag}",
+ "heute": "forfalder i dag",
+ "ueberfaellig": "forfalden siden {tag}",
+ "fristBis": "Frist {tag}",
+ "foto": "Foto",
+ "fotos": {
+  "one": "{n} foto",
+  "other": "{n} fotos"
+ },
+ "KIND": {
+  "road": "Vej",
+  "footpath": "Gangsti",
+  "cycleway": "Cykelsti",
+  "farm_road": "Markvej",
+  "bridge": "Bro / gangbro",
+  "square": "Plads / parkeringsplads",
+  "other": "Andet"
+ },
+ "CAT": {
+  "pothole": "Slaghul",
+  "crack": "Revne / sætning",
+  "drain": "Brønddæksel / vejbrønd",
+  "shoulder": "Rabat",
+  "sign": "Færdselstavle",
+  "vegetation": "Beplantning / oversigt",
+  "railing": "Rækværk",
+  "other": "Andet"
+ },
+ "SEV": {
+  "danger": "Fare",
+  "soon": "Udbedres snart",
+  "watch": "Overvåges"
+ },
+ "COND": {
+  "A": [
+   "God",
+   "Ingen eller kun små skader"
+  ],
+  "B": [
+   "Skader",
+   "Skader, brugen ikke påvirket"
+  ],
+  "C": [
+   "Stærkt beskadiget",
+   "Stærkt beskadiget, brugen påvirket"
+  ]
+ },
+ "CAD": {
+  "daily": "Dagligt",
+  "weekly": "Ugentligt",
+  "biweekly": "Hver 14. dag",
+  "monthly": "Månedligt",
+  "on_demand": "Efter behov"
+ },
+ "monate": {
+  "1": "Hver måned",
+  "12": "Årligt",
+  "one": "Hver måned",
+  "other": "Hver {n}. måned"
+ },
+ "namen": {
+  "Fahrbahn kontrollieren": "Inspicér kørebane",
+  "Gehweg / Gehsteig kontrollieren": "Inspicér gangsti / fortov",
+  "Radweg kontrollieren": "Inspicér cykelsti",
+  "Brücke / Steg – laufende Überwachung": "Bro / gangbro – løbende tilsyn",
+  "Brücke / Steg – Kontrolle": "Bro / gangbro – inspektion",
+  "Geländer & Absturzsicherung": "Rækværk & faldsikring",
+  "Verkehrszeichen & Leiteinrichtungen": "Færdselstavler & kantpæle",
+  "Kanaldeckel & Einläufe": "Brønddæksler & vejbrønde",
+  "Bewuchs & Sichtfelder": "Beplantning & oversigtsarealer",
+  "Straßenbeleuchtung": "Vejbelysning",
+  "Frühjahrsbegehung (Winterschäden)": "Forårsgennemgang (vinterskader)",
+  "Kontrolle nach Unwetter": "Inspektion efter uvejr",
+  "Sonstiges": "Andet"
+ },
+ "galerie": {
+  "one": "[Bemærkning fra appen: {n} foto stammer fra galleriet — ikke taget i appen]",
+  "other": "[Bemærkning fra appen: {n} fotos stammer fra galleriet — ikke taget i appen]"
+ },
+ "beispiel": {
+  "gemeinde": "Lilleby Kommune",
+  "abschnitt": "Gangbro Møllebæk",
+  "lage": "Møllebækvej, Lilleby",
+  "notiz": "Belægningen er glat i vådt føre, planke 7 er lidt løs.",
+  "mangel": "Planke 7 er knækket, snublekant på ca. 4 cm."
+ }
+}

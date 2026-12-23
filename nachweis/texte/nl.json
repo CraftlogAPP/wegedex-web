@@ -1,0 +1,139 @@
+{
+ "keinLink": "Geen link",
+ "keinLinkText": "Open de volledige link uit het bericht.",
+ "weg": "Link niet meer geldig",
+ "wegText": "Deze link is ingetrokken. Vraag een nieuwe link aan bij de dienst die je de link heeft gestuurd.",
+ "pause": "Verslag tijdelijk gepauzeerd",
+ "pauseText": "Deze link is op dit moment gepauzeerd. De inspecties zijn opgeslagen, er is niets verwijderd. Neem contact op met {wer}.",
+ "pauseOhne": "Deze link is op dit moment gepauzeerd. De inspecties zijn opgeslagen, er is niets verwijderd. Neem contact op met de dienst die je de link heeft gestuurd.",
+ "unbekannt": "Onbekende link",
+ "unbekanntText": "Deze link bestaat niet. Controleer of hij volledig is gekopieerd.",
+ "fehler": "Op dit moment niet bereikbaar",
+ "fehlerText": "De gegevens konden niet worden geladen. Probeer het later opnieuw.",
+ "fuss": "Inspectieverslag gemaakt met {app} · een product van Dexware.",
+ "fussSiegel": "Inspecties en gebreken worden bij ontvangst verzegeld met de servertijd en een controlecode en kunnen daarna niet meer worden gewijzigd.",
+ "drucken": "Afdrukken / opslaan als PDF",
+ "druckIos": "Als PDF: tik in het afdrukvenster bovenaan op het deelsymbool en bewaar in de app Bestanden.",
+ "druckPdf": "Als PDF: kies in het afdrukvenster opslaan als PDF in plaats van een printer.",
+ "stand": "Stand: {zeit}",
+ "nochNicht": "nog niet geïnspecteerd",
+ "zuletzt": "laatst {tag}",
+ "beiKontrolle": "bij de inspectie op {tag}",
+ "keinZustand": "In deze periode is nog geen conditie vastgelegd.",
+ "keinePunkte": "Geen inspectiepunten ingesteld.",
+ "keineKontrollen": "Geen inspecties in de afgelopen 90 dagen.",
+ "letzte90": "Inspecties van de afgelopen 90 dagen",
+ "aeltere": "Oudere inspecties tonen ({n})",
+ "behobene": "Verholpen gebreken ({n})",
+ "bis": "tot {zeit}",
+ "fristSeit": "Termijn overschreden sinds {tag}",
+ "sicherAm": "beveiligd {tag}",
+ "gemeldet": "gemeld {tag}",
+ "behobenAm": "verholpen {tag}",
+ "vorher": "Vooraf",
+ "nachher": "Achteraf",
+ "demo": "Voorbeeldweergave met verzonnen gegevens — zo ziet het gemeentehuis de link.",
+ "fotoGross": "Grote foto",
+ "vorOrt": "ter plaatse",
+ "titel": "Inspectieverslag",
+ "nurLesen": "alleen lezen",
+ "abschnitt": "Wegvak",
+ "mangel": "Gebrek",
+ "zustand": "Conditie",
+ "verlauf": "Verloop van de conditie",
+ "punkte": "Inspectiepunten",
+ "offene": "Openstaande gebreken ({n})",
+ "keineOffenen": "Geen open gebreken",
+ "ohnePunkt": "Inspectie ter plaatse",
+ "fahrt": "Inspectierit",
+ "vomAbschnitt": "{m} m van het wegvak",
+ "storniert": "geannuleerd",
+ "sicher": "beveiligd",
+ "nichtSicher": "niet beveiligd",
+ "faelligBis": "te doen uiterlijk {tag}",
+ "heute": "vandaag te doen",
+ "ueberfaellig": "achterstallig sinds {tag}",
+ "fristBis": "Termijn tot {tag}",
+ "foto": "Foto",
+ "fotos": {
+  "one": "{n} foto",
+  "other": "{n} foto’s"
+ },
+ "KIND": {
+  "road": "Weg",
+  "footpath": "Voetpad",
+  "cycleway": "Fietspad",
+  "farm_road": "Landbouwweg",
+  "bridge": "Brug / loopbrug",
+  "square": "Plein / parkeerplaats",
+  "other": "Overig"
+ },
+ "CAT": {
+  "pothole": "Gat in wegdek",
+  "crack": "Scheur / verzakking",
+  "drain": "Putdeksel / kolk",
+  "shoulder": "Berm",
+  "sign": "Verkeersbord",
+  "vegetation": "Begroeiing / zicht",
+  "railing": "Leuning",
+  "other": "Overig"
+ },
+ "SEV": {
+  "danger": "Gevaar",
+  "soon": "Snel verhelpen",
+  "watch": "Monitoren"
+ },
+ "COND": {
+  "A": [
+   "Goed",
+   "Geen of slechts geringe schade"
+  ],
+  "B": [
+   "Schade",
+   "Schade, gebruik niet beperkt"
+  ],
+  "C": [
+   "Zwaar beschadigd",
+   "Zwaar beschadigd, gebruik beperkt"
+  ]
+ },
+ "CAD": {
+  "daily": "Dagelijks",
+  "weekly": "Wekelijks",
+  "biweekly": "Om de 14 dagen",
+  "monthly": "Maandelijks",
+  "on_demand": "Naar behoefte"
+ },
+ "monate": {
+  "1": "Elke maand",
+  "12": "Jaarlijks",
+  "one": "Elke maand",
+  "other": "Elke {n} maanden"
+ },
+ "namen": {
+  "Fahrbahn kontrollieren": "Rijbaan inspecteren",
+  "Gehweg / Gehsteig kontrollieren": "Voetpad / trottoir inspecteren",
+  "Radweg kontrollieren": "Fietspad inspecteren",
+  "Brücke / Steg – laufende Überwachung": "Brug / loopbrug – doorlopend toezicht",
+  "Brücke / Steg – Kontrolle": "Brug / loopbrug – inspectie",
+  "Geländer & Absturzsicherung": "Leuningen & valbeveiliging",
+  "Verkehrszeichen & Leiteinrichtungen": "Verkeersborden & bebakening",
+  "Kanaldeckel & Einläufe": "Putdeksels & kolken",
+  "Bewuchs & Sichtfelder": "Begroeiing & zichtlijnen",
+  "Straßenbeleuchtung": "Openbare verlichting",
+  "Frühjahrsbegehung (Winterschäden)": "Voorjaarsschouw (winterschade)",
+  "Kontrolle nach Unwetter": "Inspectie na noodweer",
+  "Sonstiges": "Overig"
+ },
+ "galerie": {
+  "one": "[Melding van de app: {n} foto komt uit de galerij — niet in de app gemaakt]",
+  "other": "[Melding van de app: {n} foto’s komen uit de galerij — niet in de app gemaakt]"
+ },
+ "beispiel": {
+  "gemeinde": "Gemeente Voorbeelddorp",
+  "abschnitt": "Loopbrug Molenvliet",
+  "lage": "Molenvlietweg, Voorbeelddorp",
+  "notiz": "Loopvlak glad bij nat weer, plank 7 zit iets los.",
+  "mangel": "Plank 7 gebroken, struikelrand ca. 4 cm."
+ }
+}

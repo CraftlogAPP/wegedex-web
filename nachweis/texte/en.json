@@ -1,0 +1,139 @@
+{
+ "keinLink": "No link",
+ "keinLinkText": "Please open the full link from the message.",
+ "weg": "Link no longer valid",
+ "wegText": "This link has been revoked. Please ask the office that sent it to you for a new one.",
+ "pause": "Record currently paused",
+ "pauseText": "This link is paused at the moment. The inspections are saved and nothing has been deleted. Please contact {wer}.",
+ "pauseOhne": "This link is paused at the moment. The inspections are saved and nothing has been deleted. Please contact the office that sent you the link.",
+ "unbekannt": "Unknown link",
+ "unbekanntText": "This link does not exist. Please check that it was copied in full.",
+ "fehler": "Not available right now",
+ "fehlerText": "The data could not be loaded. Please try again later.",
+ "fuss": "Inspection record created with {app} · a Dexware product.",
+ "fussSiegel": "On receipt, inspections and defects are sealed with the server time and a verification code and cannot be changed afterwards.",
+ "drucken": "Print / save as PDF",
+ "druckIos": "As PDF: tap the share icon at the top of the print window and save to the Files app.",
+ "druckPdf": "As PDF: choose saving as PDF instead of a printer in the print dialog.",
+ "stand": "As of: {zeit}",
+ "nochNicht": "not inspected yet",
+ "zuletzt": "last {tag}",
+ "beiKontrolle": "at the inspection on {tag}",
+ "keinZustand": "No condition recorded in this period yet.",
+ "keinePunkte": "No inspection items set up.",
+ "keineKontrollen": "No inspections in the last 90 days.",
+ "letzte90": "Inspections in the last 90 days",
+ "aeltere": "Show older inspections ({n})",
+ "behobene": "Fixed defects ({n})",
+ "bis": "until {zeit}",
+ "fristSeit": "Past deadline since {tag}",
+ "sicherAm": "secured {tag}",
+ "gemeldet": "reported {tag}",
+ "behobenAm": "fixed {tag}",
+ "vorher": "Before",
+ "nachher": "After",
+ "demo": "Sample view with made-up data — this is how the council office sees the link.",
+ "fotoGross": "Large photo",
+ "vorOrt": "on site",
+ "titel": "Inspection record",
+ "nurLesen": "read-only",
+ "abschnitt": "Section",
+ "mangel": "Defect",
+ "zustand": "Condition",
+ "verlauf": "Condition over time",
+ "punkte": "Inspection items",
+ "offene": "Open defects ({n})",
+ "keineOffenen": "No open defects",
+ "ohnePunkt": "On-site inspection",
+ "fahrt": "Inspection drive",
+ "vomAbschnitt": "{m} m from the section",
+ "storniert": "cancelled",
+ "sicher": "secured",
+ "nichtSicher": "not secured",
+ "faelligBis": "due by {tag}",
+ "heute": "due today",
+ "ueberfaellig": "overdue since {tag}",
+ "fristBis": "Deadline {tag}",
+ "foto": "Photo",
+ "fotos": {
+  "one": "{n} photo",
+  "other": "{n} photos"
+ },
+ "KIND": {
+  "road": "Road",
+  "footpath": "Footpath",
+  "cycleway": "Cycle path",
+  "farm_road": "Farm road",
+  "bridge": "Bridge / footbridge",
+  "square": "Square / car park",
+  "other": "Other"
+ },
+ "CAT": {
+  "pothole": "Pothole",
+  "crack": "Crack / subsidence",
+  "drain": "Manhole cover / drain",
+  "shoulder": "Verge",
+  "sign": "Road sign",
+  "vegetation": "Vegetation / visibility",
+  "railing": "Railing",
+  "other": "Other"
+ },
+ "SEV": {
+  "danger": "Danger",
+  "soon": "Fix soon",
+  "watch": "Monitor"
+ },
+ "COND": {
+  "A": [
+   "Good",
+   "No damage or only minor damage"
+  ],
+  "B": [
+   "Damage",
+   "Damage, use not impaired"
+  ],
+  "C": [
+   "Badly damaged",
+   "Badly damaged, use impaired"
+  ]
+ },
+ "CAD": {
+  "daily": "Daily",
+  "weekly": "Weekly",
+  "biweekly": "Every 14 days",
+  "monthly": "Monthly",
+  "on_demand": "As needed"
+ },
+ "monate": {
+  "1": "Every month",
+  "12": "Yearly",
+  "one": "Every month",
+  "other": "Every {n} months"
+ },
+ "namen": {
+  "Fahrbahn kontrollieren": "Inspect carriageway",
+  "Gehweg / Gehsteig kontrollieren": "Inspect footpath / pavement",
+  "Radweg kontrollieren": "Inspect cycle path",
+  "Brücke / Steg – laufende Überwachung": "Bridge / footbridge – routine monitoring",
+  "Brücke / Steg – Kontrolle": "Bridge / footbridge – inspection",
+  "Geländer & Absturzsicherung": "Railings & fall protection",
+  "Verkehrszeichen & Leiteinrichtungen": "Road signs & delineators",
+  "Kanaldeckel & Einläufe": "Manhole covers & drains",
+  "Bewuchs & Sichtfelder": "Vegetation & sight lines",
+  "Straßenbeleuchtung": "Street lighting",
+  "Frühjahrsbegehung (Winterschäden)": "Spring walk-over (winter damage)",
+  "Kontrolle nach Unwetter": "Inspection after a storm",
+  "Sonstiges": "Other"
+ },
+ "galerie": {
+  "one": "[App note: {n} photo is from the gallery — not taken in the app]",
+  "other": "[App note: {n} photos are from the gallery — not taken in the app]"
+ },
+ "beispiel": {
+  "gemeinde": "Sampletown Council",
+  "abschnitt": "Mill Brook footbridge",
+  "lage": "Mill Brook Path, Sampletown",
+  "notiz": "Surface slippery when wet, plank 7 slightly loose.",
+  "mangel": "Plank 7 broken, trip edge approx. 4 cm."
+ }
+}

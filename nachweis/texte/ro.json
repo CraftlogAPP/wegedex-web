@@ -1,0 +1,142 @@
+{
+ "keinLink": "Niciun link",
+ "keinLinkText": "Deschideți linkul complet din mesaj.",
+ "weg": "Linkul nu mai este valabil",
+ "wegText": "Acest link a fost revocat. Cereți un link nou de la serviciul care vi l-a trimis.",
+ "pause": "Dovada este momentan în pauză",
+ "pauseText": "Acest link este momentan în pauză. Inspecțiile sunt salvate, nimic nu a fost șters. Contactați {wer}.",
+ "pauseOhne": "Acest link este momentan în pauză. Inspecțiile sunt salvate, nimic nu a fost șters. Contactați serviciul care v-a trimis linkul.",
+ "unbekannt": "Link necunoscut",
+ "unbekanntText": "Acest link nu există. Verificați dacă a fost copiat în întregime.",
+ "fehler": "Momentan indisponibil",
+ "fehlerText": "Datele nu au putut fi încărcate. Încercați din nou mai târziu.",
+ "fuss": "Dovadă de inspecție creată cu {app} · un produs Dexware.",
+ "fussSiegel": "La primire, inspecțiile și defectele sunt sigilate cu ora serverului și un cod de verificare și nu mai pot fi modificate ulterior.",
+ "drucken": "Tipăriți / salvați ca PDF",
+ "druckIos": "Ca PDF: în fereastra de tipărire atingeți sus pictograma de partajare și salvați în aplicația Fișiere.",
+ "druckPdf": "Ca PDF: în fereastra de tipărire alegeți salvarea ca PDF în locul unei imprimante.",
+ "stand": "Situația la: {zeit}",
+ "nochNicht": "încă neinspectat",
+ "zuletzt": "ultima dată {tag}",
+ "beiKontrolle": "la inspecția din {tag}",
+ "keinZustand": "În această perioadă nu a fost înregistrată nicio stare.",
+ "keinePunkte": "Niciun element de inspecție stabilit.",
+ "keineKontrollen": "Nicio inspecție în ultimele 90 de zile.",
+ "letzte90": "Inspecții din ultimele 90 de zile",
+ "aeltere": "Afișați inspecții mai vechi ({n})",
+ "behobene": "Defecte remediate ({n})",
+ "bis": "până la {zeit}",
+ "fristSeit": "Termen depășit din {tag}",
+ "sicherAm": "securizat {tag}",
+ "gemeldet": "raportat {tag}",
+ "behobenAm": "remediat {tag}",
+ "vorher": "Înainte de remediere",
+ "nachher": "După remediere",
+ "demo": "Exemplu cu date inventate — așa vede primăria linkul.",
+ "fotoGross": "Fotografie mare",
+ "vorOrt": "la fața locului",
+ "titel": "Dovadă de inspecție",
+ "nurLesen": "doar citire",
+ "abschnitt": "Sector",
+ "mangel": "Defect",
+ "zustand": "Stare",
+ "verlauf": "Evoluția stării",
+ "punkte": "Elemente de inspecție",
+ "offene": "Defecte deschise ({n})",
+ "keineOffenen": "Niciun defect deschis",
+ "ohnePunkt": "Inspecție la fața locului",
+ "fahrt": "Cursă de inspecție",
+ "vomAbschnitt": "la {m} m de sector",
+ "storniert": "anulată",
+ "sicher": "securizat",
+ "nichtSicher": "nesecurizat",
+ "faelligBis": "scadent până la {tag}",
+ "heute": "de făcut azi",
+ "ueberfaellig": "întârziat din {tag}",
+ "fristBis": "Termen până la {tag}",
+ "foto": "Foto",
+ "fotos": {
+  "one": "{n} fotografie",
+  "few": "{n} fotografii",
+  "other": "{n} de fotografii"
+ },
+ "KIND": {
+  "road": "Stradă",
+  "footpath": "Trotuar / alee",
+  "cycleway": "Pistă de biciclete",
+  "farm_road": "Drum agricol",
+  "bridge": "Pod / punte",
+  "square": "Piață / parcare",
+  "other": "Altele"
+ },
+ "CAT": {
+  "pothole": "Groapă",
+  "crack": "Crăpătură / tasare",
+  "drain": "Capac de canal / gură de scurgere",
+  "shoulder": "Acostament",
+  "sign": "Indicator rutier",
+  "vegetation": "Vegetație / vizibilitate",
+  "railing": "Balustradă",
+  "other": "Altele"
+ },
+ "SEV": {
+  "danger": "Pericol",
+  "soon": "De remediat curând",
+  "watch": "De urmărit"
+ },
+ "COND": {
+  "A": [
+   "Bună",
+   "Fără degradări sau doar degradări minore"
+  ],
+  "B": [
+   "Degradări",
+   "Degradări, utilizarea nu este afectată"
+  ],
+  "C": [
+   "Degradări grave",
+   "Degradări grave, utilizarea este afectată"
+  ]
+ },
+ "CAD": {
+  "daily": "Zilnic",
+  "weekly": "Săptămânal",
+  "biweekly": "La 14 zile",
+  "monthly": "Lunar",
+  "on_demand": "La nevoie"
+ },
+ "monate": {
+  "1": "La o lună",
+  "12": "Anual",
+  "one": "La o lună",
+  "few": "La {n} luni",
+  "other": "La {n} de luni"
+ },
+ "namen": {
+  "Fahrbahn kontrollieren": "Inspecția carosabilului",
+  "Gehweg / Gehsteig kontrollieren": "Inspecția trotuarului / aleii",
+  "Radweg kontrollieren": "Inspecția pistei de biciclete",
+  "Brücke / Steg – laufende Überwachung": "Pod / punte – supraveghere curentă",
+  "Brücke / Steg – Kontrolle": "Pod / punte – inspecție",
+  "Geländer & Absturzsicherung": "Balustrade și protecție contra căderii",
+  "Verkehrszeichen & Leiteinrichtungen": "Indicatoare rutiere și dispozitive de ghidare",
+  "Kanaldeckel & Einläufe": "Capace de canal și guri de scurgere",
+  "Bewuchs & Sichtfelder": "Vegetație și câmpuri de vizibilitate",
+  "Straßenbeleuchtung": "Iluminat stradal",
+  "Frühjahrsbegehung (Winterschäden)": "Inspecție pe jos, primăvara (daune de iarnă)",
+  "Kontrolle nach Unwetter": "Inspecție după intemperii",
+  "Sonstiges": "Altele"
+ },
+ "galerie": {
+  "one": "[Notă a aplicației: {n} fotografie provine din galerie — nu a fost făcută în aplicație]",
+  "few": "[Notă a aplicației: {n} fotografii provin din galerie — nu au fost făcute în aplicație]",
+  "other": "[Notă a aplicației: {n} de fotografii provin din galerie — nu au fost făcute în aplicație]"
+ },
+ "beispiel": {
+  "gemeinde": "Primăria Exemplești",
+  "abschnitt": "Puntea Pârâul Morii",
+  "lage": "Aleea Morii, Exemplești",
+  "notiz": "Suprafață alunecoasă pe umezeală, scândura 7 ușor slăbită.",
+  "mangel": "Scândura 7 ruptă, prag de împiedicare de aprox. 4 cm."
+ }
+}
