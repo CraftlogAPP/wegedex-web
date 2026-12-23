@@ -27,7 +27,7 @@
  "behobene": "Usunięte usterki ({n})",
  "bis": "do {zeit}",
  "fristSeit": "Po terminie od {tag}",
- "sicherAm": "zabezpieczone {tag}",
+ "sicherAm": "zabezpieczono {tag}",
  "gemeldet": "zgłoszono {tag}",
  "behobenAm": "usunięto {tag}",
  "vorher": "Przed naprawą",

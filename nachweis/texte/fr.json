@@ -61,7 +61,7 @@
  },
  "KIND": {
   "road": "Route",
-  "footpath": "Cheminement piéton",
+  "footpath": "Trottoir / chemin piéton",
   "cycleway": "Piste cyclable",
   "farm_road": "Chemin rural",
   "bridge": "Pont / passerelle",

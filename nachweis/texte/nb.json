@@ -15,7 +15,7 @@
  "drucken": "Skriv ut / lagre som PDF",
  "druckIos": "Som PDF: trykk på deleikonet øverst i utskriftsvinduet og lagre i Filer-appen.",
  "druckPdf": "Som PDF: velg å lagre som PDF i stedet for en skriver i utskriftsvinduet.",
- "stand": "Per: {zeit}",
+ "stand": "Per {zeit}",
  "nochNicht": "ikke kontrollert ennå",
  "zuletzt": "sist {tag}",
  "beiKontrolle": "ved kontrollen {tag}",
@@ -61,7 +61,7 @@
  },
  "KIND": {
   "road": "Vei",
-  "footpath": "Gangvei",
+  "footpath": "Fortau / gangvei",
   "cycleway": "Sykkelvei",
   "farm_road": "Landbruksvei",
   "bridge": "Bru / gangbru",

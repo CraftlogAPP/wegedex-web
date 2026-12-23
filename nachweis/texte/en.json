@@ -26,7 +26,7 @@
  "aeltere": "Show older inspections ({n})",
  "behobene": "Fixed defects ({n})",
  "bis": "until {zeit}",
- "fristSeit": "Past deadline since {tag}",
+ "fristSeit": "Overdue since {tag}",
  "sicherAm": "secured {tag}",
  "gemeldet": "reported {tag}",
  "behobenAm": "fixed {tag}",
@@ -61,7 +61,7 @@
  },
  "KIND": {
   "road": "Road",
-  "footpath": "Footpath",
+  "footpath": "Pavement / footpath",
   "cycleway": "Cycle path",
   "farm_road": "Farm road",
   "bridge": "Bridge / footbridge",

@@ -15,7 +15,7 @@
  "drucken": "Afdrukken / opslaan als PDF",
  "druckIos": "Als PDF: tik in het afdrukvenster bovenaan op het deelsymbool en bewaar in de app Bestanden.",
  "druckPdf": "Als PDF: kies in het afdrukvenster opslaan als PDF in plaats van een printer.",
- "stand": "Stand: {zeit}",
+ "stand": "Bijgewerkt: {zeit}",
  "nochNicht": "nog niet geïnspecteerd",
  "zuletzt": "laatst {tag}",
  "beiKontrolle": "bij de inspectie op {tag}",
@@ -61,7 +61,7 @@
  },
  "KIND": {
   "road": "Weg",
-  "footpath": "Voetpad",
+  "footpath": "Trottoir / voetpad",
   "cycleway": "Fietspad",
   "farm_road": "Landbouwweg",
   "bridge": "Brug / loopbrug",
