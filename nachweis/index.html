@@ -242,7 +242,7 @@
         if (v && v.reason === 'revoked') return state(T('Link nicht mehr gültig', 'weg'), T('Dieser Link wurde widerrufen. Bitte frag beim Bauhof bzw. der zuständigen Stelle nach einem neuen Link.', 'wegText'));
         if (v && v.reason === 'paused') {
           const wer = v.org && typeof v.org.name === 'string' && v.org.name.trim() ? v.org.name.trim() : '';
-          return state(T('Nachweis gerade pausiert', 'pause'), T(`Dieser Link ist derzeit pausiert. Die Kontrollen sind gespeichert, nichts wurde gelöscht. Bitte wende dich an ${wer || 'dem Bauhof bzw. der zuständigen Stelle'}.`, wer ? 'pauseText' : 'pauseOhne', { wer }));
+          return state(T('Nachweis gerade pausiert', 'pause'), T(`Dieser Link ist derzeit pausiert. Die Kontrollen sind gespeichert, nichts wurde gelöscht. Bitte wende dich an ${wer || 'den Bauhof bzw. die zuständige Stelle'}.`, wer ? 'pauseText' : 'pauseOhne', { wer }));
         }
         return state(T('Link unbekannt', 'unbekannt'), T('Diesen Link gibt es nicht. Bitte prüfe, ob er vollständig kopiert wurde.', 'unbekanntText'));
       }
