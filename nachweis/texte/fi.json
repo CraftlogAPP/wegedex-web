@@ -1,0 +1,139 @@
+{
+ "keinLink": "Ei linkkiä",
+ "keinLinkText": "Avaa viestissä oleva linkki kokonaan.",
+ "weg": "Linkki ei ole enää voimassa",
+ "wegText": "Tämä linkki on mitätöity. Pyydä uusi linkki siltä, joka lähetti sen.",
+ "pause": "Raportti on nyt tauolla",
+ "pauseText": "Tämä linkki on tällä hetkellä tauolla. Tarkastukset on tallennettu, mitään ei ole poistettu. Ota yhteyttä: {wer}.",
+ "pauseOhne": "Tämä linkki on tällä hetkellä tauolla. Tarkastukset on tallennettu, mitään ei ole poistettu. Ota yhteyttä linkin lähettäjään.",
+ "unbekannt": "Tuntematon linkki",
+ "unbekanntText": "Tällaista linkkiä ei ole. Tarkista, että se on kopioitu kokonaan.",
+ "fehler": "Ei juuri nyt saatavilla",
+ "fehlerText": "Tietoja ei voitu ladata. Yritä myöhemmin uudelleen.",
+ "fuss": "Tarkastusraportti luotu {app}illä · Dexwaren tuote.",
+ "fussSiegel": "Tarkastukset ja viat sinetöidään vastaanotettaessa palvelimen ajalla ja tarkistuskoodilla, eikä niitä voi muuttaa jälkikäteen.",
+ "drucken": "Tulosta / tallenna PDF-tiedostona",
+ "druckIos": "PDF-tiedostona: napauta tulostusikkunan yläreunassa jakokuvaketta ja tallenna Tiedostot-appiin.",
+ "druckPdf": "PDF-tiedostona: valitse tulostusikkunassa tulostimen sijaan tallennus PDF-muotoon.",
+ "stand": "Tilanne: {zeit}",
+ "nochNicht": "ei vielä tarkastettu",
+ "zuletzt": "viimeksi {tag}",
+ "beiKontrolle": "tarkastus {tag}",
+ "keinZustand": "Tällä ajalla ei ole vielä kirjattu kuntoa.",
+ "keinePunkte": "Tarkastustehtäviä ei ole määritetty.",
+ "keineKontrollen": "Ei tarkastuksia viimeisten 90 päivän aikana.",
+ "letzte90": "Viimeisten 90 päivän tarkastukset",
+ "aeltere": "Näytä vanhempia tarkastuksia ({n})",
+ "behobene": "Korjatut viat ({n})",
+ "bis": "{zeit} asti",
+ "fristSeit": "Määräaika umpeutunut {tag}",
+ "sicherAm": "turvattu {tag}",
+ "gemeldet": "ilmoitettu {tag}",
+ "behobenAm": "korjattu {tag}",
+ "vorher": "Ennen korjausta",
+ "nachher": "Korjauksen jälkeen",
+ "demo": "Esimerkkinäkymä keksityillä tiedoilla — näin kunnanvirasto näkee linkin.",
+ "fotoGross": "Suuri kuva",
+ "vorOrt": "paikan päällä",
+ "titel": "Tarkastusraportti",
+ "nurLesen": "vain luku",
+ "abschnitt": "Kohde",
+ "mangel": "Vika",
+ "zustand": "Kunto",
+ "verlauf": "Kunnon kehitys",
+ "punkte": "Tarkastustehtävät",
+ "offene": "Avoimet viat ({n})",
+ "keineOffenen": "Ei avoimia vikoja",
+ "ohnePunkt": "Tarkastus paikan päällä",
+ "fahrt": "Tarkastusajo",
+ "vomAbschnitt": "{m} m kohteesta",
+ "storniert": "mitätöity",
+ "sicher": "turvattu",
+ "nichtSicher": "ei turvattu",
+ "faelligBis": "viimeistään {tag}",
+ "heute": "tänään",
+ "ueberfaellig": "myöhässä {tag} alkaen",
+ "fristBis": "Määräaika {tag}",
+ "foto": "Kuva",
+ "fotos": {
+  "one": "{n} kuva",
+  "other": "{n} kuvaa"
+ },
+ "KIND": {
+  "road": "Katu / tie",
+  "footpath": "Jalkakäytävä",
+  "cycleway": "Pyörätie",
+  "farm_road": "Pelto- ja metsätie",
+  "bridge": "Silta / kävelysilta",
+  "square": "Aukio / pysäköintialue",
+  "other": "Muu"
+ },
+ "CAT": {
+  "pothole": "Kuoppa",
+  "crack": "Halkeama / painuma",
+  "drain": "Kaivonkansi / sadevesikaivo",
+  "shoulder": "Piennar",
+  "sign": "Liikennemerkki",
+  "vegetation": "Kasvillisuus / näkyvyys",
+  "railing": "Kaide",
+  "other": "Muu"
+ },
+ "SEV": {
+  "danger": "Vaara",
+  "soon": "Korjattava pian",
+  "watch": "Seurattava"
+ },
+ "COND": {
+  "A": [
+   "Hyvä",
+   "Ei vaurioita tai vain vähäisiä vaurioita"
+  ],
+  "B": [
+   "Vaurioitunut",
+   "Vaurioita, jotka eivät haittaa käyttöä"
+  ],
+  "C": [
+   "Pahoin vaurioitunut",
+   "Pahoin vaurioitunut, haittaa käyttöä"
+  ]
+ },
+ "CAD": {
+  "daily": "Päivittäin",
+  "weekly": "Viikoittain",
+  "biweekly": "Joka toinen viikko",
+  "monthly": "Kuukausittain",
+  "on_demand": "Tarpeen mukaan"
+ },
+ "monate": {
+  "1": "Joka kuukausi",
+  "12": "Vuosittain",
+  "one": "Joka kuukausi",
+  "other": "{n} kuukauden välein"
+ },
+ "namen": {
+  "Fahrbahn kontrollieren": "Tarkasta ajorata",
+  "Gehweg / Gehsteig kontrollieren": "Tarkasta jalkakäytävä / kävelytie",
+  "Radweg kontrollieren": "Tarkasta pyörätie",
+  "Brücke / Steg – laufende Überwachung": "Silta / kävelysilta – jatkuva seuranta",
+  "Brücke / Steg – Kontrolle": "Silta / kävelysilta – tarkastus",
+  "Geländer & Absturzsicherung": "Kaiteet ja putoamissuojaus",
+  "Verkehrszeichen & Leiteinrichtungen": "Liikennemerkit ja reunapaalut",
+  "Kanaldeckel & Einläufe": "Kaivonkannet ja sadevesikaivot",
+  "Bewuchs & Sichtfelder": "Kasvillisuus ja näkemäalueet",
+  "Straßenbeleuchtung": "Katuvalaistus",
+  "Frühjahrsbegehung (Winterschäden)": "Kevätkierros jalan (talvivauriot)",
+  "Kontrolle nach Unwetter": "Tarkastus rajuilman jälkeen",
+  "Sonstiges": "Muu"
+ },
+ "galerie": {
+  "one": "[Sovelluksen huomautus: {n} kuva on galleriasta — ei otettu sovelluksessa]",
+  "other": "[Sovelluksen huomautus: {n} kuvaa on galleriasta — ei otettu sovelluksessa]"
+ },
+ "beispiel": {
+  "gemeinde": "Esimerkkilän kunta",
+  "abschnitt": "Myllyojan kävelysilta",
+  "lage": "Myllyojantie, Esimerkkilä",
+  "notiz": "Pinta märkänä liukas, lankku 7 hieman irti.",
+  "mangel": "Lankku 7 poikki, kompastumisreuna noin 4 cm."
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "keinLink": "Žádný odkaz",
+ "keinLinkText": "Otevřete prosím celý odkaz ze zprávy.",
+ "weg": "Odkaz už neplatí",
+ "wegText": "Tento odkaz byl odvolán. Požádejte prosím o nový odkaz toho, kdo vám ho poslal.",
+ "pause": "Doklad je právě pozastavený",
+ "pauseText": "Tento odkaz je momentálně pozastavený. Kontroly jsou uložené, nic nebylo smazáno. Obraťte se prosím na: {wer}.",
+ "pauseOhne": "Tento odkaz je momentálně pozastavený. Kontroly jsou uložené, nic nebylo smazáno. Obraťte se prosím na toho, kdo vám odkaz poslal.",
+ "unbekannt": "Neznámý odkaz",
+ "unbekanntText": "Tento odkaz neexistuje. Zkontrolujte prosím, zda byl zkopírován celý.",
+ "fehler": "Momentálně nedostupné",
+ "fehlerText": "Data se nepodařilo načíst. Zkuste to prosím později.",
+ "fuss": "Doklad o kontrole vytvořen v {app} · produkt Dexware.",
+ "fussSiegel": "Kontroly a závady se při přijetí zapečetí časem serveru a ověřovacím kódem a později je nelze změnit.",
+ "drucken": "Vytisknout / uložit jako PDF",
+ "druckIos": "Jako PDF: v okně tisku klepněte nahoře na ikonu sdílení a uložte do aplikace Soubory.",
+ "druckPdf": "Jako PDF: v okně tisku zvolte místo tiskárny uložení do PDF.",
+ "stand": "Stav k: {zeit}",
+ "nochNicht": "zatím nezkontrolováno",
+ "zuletzt": "naposledy {tag}",
+ "beiKontrolle": "při kontrole {tag}",
+ "keinZustand": "V tomto období zatím není zaznamenán žádný stav.",
+ "keinePunkte": "Nejsou nastaveny žádné kontrolní položky.",
+ "keineKontrollen": "Za posledních 90 dní žádné kontroly.",
+ "letzte90": "Kontroly za posledních 90 dní",
+ "aeltere": "Zobrazit starší kontroly ({n})",
+ "behobene": "Odstraněné závady ({n})",
+ "bis": "do {zeit}",
+ "fristSeit": "Termín překročen od {tag}",
+ "sicherAm": "zabezpečeno {tag}",
+ "gemeldet": "nahlášeno {tag}",
+ "behobenAm": "odstraněno {tag}",
+ "vorher": "Před opravou",
+ "nachher": "Po opravě",
+ "demo": "Ukázka s vymyšlenými údaji – takto vidí odkaz obecní úřad.",
+ "fotoGross": "Velká fotka",
+ "vorOrt": "na místě",
+ "titel": "Doklad o kontrole",
+ "nurLesen": "jen čtení",
+ "abschnitt": "Úsek",
+ "mangel": "Závada",
+ "zustand": "Stav",
+ "verlauf": "Vývoj stavu",
+ "punkte": "Kontrolní položky",
+ "offene": "Otevřené závady ({n})",
+ "keineOffenen": "Žádné otevřené závady",
+ "ohnePunkt": "Kontrola na místě",
+ "fahrt": "Kontrolní jízda",
+ "vomAbschnitt": "{m} m od úseku",
+ "storniert": "stornováno",
+ "sicher": "zabezpečeno",
+ "nichtSicher": "nezabezpečeno",
+ "faelligBis": "zkontrolovat do {tag}",
+ "heute": "na dnes",
+ "ueberfaellig": "po termínu od {tag}",
+ "fristBis": "Termín do {tag}",
+ "foto": "Foto",
+ "fotos": {
+  "one": "{n} fotka",
+  "few": "{n} fotky",
+  "other": "{n} fotek"
+ },
+ "KIND": {
+  "road": "Silnice",
+  "footpath": "Chodník",
+  "cycleway": "Cyklostezka",
+  "farm_road": "Polní cesta",
+  "bridge": "Most / lávka",
+  "square": "Náměstí / parkoviště",
+  "other": "Jiné"
+ },
+ "CAT": {
+  "pothole": "Výtluk",
+  "crack": "Trhlina / propad",
+  "drain": "Poklop / uliční vpusť",
+  "shoulder": "Krajnice",
+  "sign": "Dopravní značka",
+  "vegetation": "Vegetace / výhled",
+  "railing": "Zábradlí",
+  "other": "Jiné"
+ },
+ "SEV": {
+  "danger": "Nebezpečí",
+  "soon": "Brzy odstranit",
+  "watch": "Sledovat"
+ },
+ "COND": {
+  "A": [
+   "Dobrý",
+   "Žádné nebo jen malé poškození"
+  ],
+  "B": [
+   "Poškození",
+   "Poškození, užívání není omezeno"
+  ],
+  "C": [
+   "Silně poškozeno",
+   "Silně poškozeno, užívání omezeno"
+  ]
+ },
+ "CAD": {
+  "daily": "Denně",
+  "weekly": "Týdně",
+  "biweekly": "Každých 14 dní",
+  "monthly": "Měsíčně",
+  "on_demand": "Podle potřeby"
+ },
+ "monate": {
+  "1": "Každý měsíc",
+  "12": "Ročně",
+  "one": "Každý měsíc",
+  "few": "Každé {n} měsíce",
+  "other": "Každých {n} měsíců"
+ },
+ "namen": {
+  "Fahrbahn kontrollieren": "Kontrola vozovky",
+  "Gehweg / Gehsteig kontrollieren": "Kontrola chodníku",
+  "Radweg kontrollieren": "Kontrola cyklostezky",
+  "Brücke / Steg – laufende Überwachung": "Most / lávka – průběžný dohled",
+  "Brücke / Steg – Kontrolle": "Most / lávka – kontrola",
+  "Geländer & Absturzsicherung": "Zábradlí a ochrana proti pádu",
+  "Verkehrszeichen & Leiteinrichtungen": "Dopravní značky a zařízení",
+  "Kanaldeckel & Einläufe": "Poklopy a uliční vpusti",
+  "Bewuchs & Sichtfelder": "Vegetace a rozhledová pole",
+  "Straßenbeleuchtung": "Veřejné osvětlení",
+  "Frühjahrsbegehung (Winterschäden)": "Jarní pochůzka (škody po zimě)",
+  "Kontrolle nach Unwetter": "Kontrola po extrémním počasí",
+  "Sonstiges": "Jiné"
+ },
+ "galerie": {
+  "one": "[Poznámka aplikace: {n} fotka pochází z galerie — nepořízena v aplikaci]",
+  "few": "[Poznámka aplikace: {n} fotky pocházejí z galerie — nepořízeny v aplikaci]",
+  "other": "[Poznámka aplikace: {n} fotek pochází z galerie — nepořízeny v aplikaci]"
+ },
+ "beispiel": {
+  "gemeinde": "Obec Vzorov",
+  "abschnitt": "Lávka přes Mlýnský potok",
+  "lage": "Mlýnská, Vzorov",
+  "notiz": "Povrch za mokra kluzký, fošna 7 mírně uvolněná.",
+  "mangel": "Fošna 7 zlomená, výškový rozdíl cca 4 cm – nebezpečí zakopnutí."
+ }
+}

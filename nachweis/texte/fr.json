@@ -1,0 +1,139 @@
+{
+ "keinLink": "Aucun lien",
+ "keinLinkText": "Veuillez ouvrir le lien complet reçu dans le message.",
+ "weg": "Lien plus valable",
+ "wegText": "Ce lien a été révoqué. Veuillez demander un nouveau lien au service qui vous l’a envoyé.",
+ "pause": "Justificatif momentanément suspendu",
+ "pauseText": "Ce lien est actuellement suspendu. Les contrôles sont enregistrés, rien n’a été supprimé. Veuillez contacter {wer}.",
+ "pauseOhne": "Ce lien est actuellement suspendu. Les contrôles sont enregistrés, rien n’a été supprimé. Veuillez contacter le service qui vous a envoyé le lien.",
+ "unbekannt": "Lien inconnu",
+ "unbekanntText": "Ce lien n’existe pas. Veuillez vérifier qu’il a été copié en entier.",
+ "fehler": "Indisponible pour le moment",
+ "fehlerText": "Les données n’ont pas pu être chargées. Veuillez réessayer plus tard.",
+ "fuss": "Justificatif de contrôle créé avec {app} · un produit Dexware.",
+ "fussSiegel": "À la réception, les contrôles et les défauts sont scellés avec l’heure du serveur et un code de vérification et ne peuvent plus être modifiés ensuite.",
+ "drucken": "Imprimer / enregistrer en PDF",
+ "druckIos": "En PDF : dans la fenêtre d’impression, touchez l’icône de partage en haut, puis enregistrez dans l’app Fichiers.",
+ "druckPdf": "En PDF : dans la fenêtre d’impression, choisissez l’enregistrement au format PDF à la place d’une imprimante.",
+ "stand": "État au : {zeit}",
+ "nochNicht": "pas encore contrôlé",
+ "zuletzt": "dernière fois {tag}",
+ "beiKontrolle": "lors du contrôle du {tag}",
+ "keinZustand": "Aucun état relevé sur cette période.",
+ "keinePunkte": "Aucun point à contrôler défini.",
+ "keineKontrollen": "Aucun contrôle au cours des 90 derniers jours.",
+ "letzte90": "Contrôles des 90 derniers jours",
+ "aeltere": "Afficher les contrôles plus anciens ({n})",
+ "behobene": "Défauts corrigés ({n})",
+ "bis": "jusqu’à {zeit}",
+ "fristSeit": "Échéance dépassée depuis le {tag}",
+ "sicherAm": "sécurisé le {tag}",
+ "gemeldet": "signalé le {tag}",
+ "behobenAm": "corrigé le {tag}",
+ "vorher": "Avant",
+ "nachher": "Après",
+ "demo": "Exemple avec des données fictives — voici comment la mairie voit le lien.",
+ "fotoGross": "Photo en grand",
+ "vorOrt": "sur place",
+ "titel": "Justificatif de contrôle",
+ "nurLesen": "lecture seule",
+ "abschnitt": "Section",
+ "mangel": "Défaut",
+ "zustand": "État",
+ "verlauf": "Évolution de l’état",
+ "punkte": "Points à contrôler",
+ "offene": "Défauts ouverts ({n})",
+ "keineOffenen": "Aucun défaut ouvert",
+ "ohnePunkt": "Contrôle sur place",
+ "fahrt": "Tournée de contrôle",
+ "vomAbschnitt": "à {m} m de la section",
+ "storniert": "annulé",
+ "sicher": "sécurisé",
+ "nichtSicher": "non sécurisé",
+ "faelligBis": "à faire d’ici au {tag}",
+ "heute": "à faire aujourd’hui",
+ "ueberfaellig": "en retard depuis le {tag}",
+ "fristBis": "Échéance : {tag}",
+ "foto": "Photo",
+ "fotos": {
+  "one": "{n} photo",
+  "other": "{n} photos"
+ },
+ "KIND": {
+  "road": "Route",
+  "footpath": "Trottoir / chemin piéton",
+  "cycleway": "Piste cyclable",
+  "farm_road": "Chemin rural",
+  "bridge": "Pont / passerelle",
+  "square": "Place / parking",
+  "other": "Autre"
+ },
+ "CAT": {
+  "pothole": "Nid-de-poule",
+  "crack": "Fissure / affaissement",
+  "drain": "Plaque d’égout / avaloir",
+  "shoulder": "Accotement",
+  "sign": "Panneau routier",
+  "vegetation": "Végétation / visibilité",
+  "railing": "Garde-corps",
+  "other": "Autre"
+ },
+ "SEV": {
+  "danger": "Danger",
+  "soon": "À corriger bientôt",
+  "watch": "À surveiller"
+ },
+ "COND": {
+  "A": [
+   "Bon",
+   "Aucun dommage ou seulement des dommages mineurs"
+  ],
+  "B": [
+   "Dommages",
+   "Dommages, usage non affecté"
+  ],
+  "C": [
+   "Fortement endommagé",
+   "Fortement endommagé, usage affecté"
+  ]
+ },
+ "CAD": {
+  "daily": "Chaque jour",
+  "weekly": "Chaque semaine",
+  "biweekly": "Toutes les 2 semaines",
+  "monthly": "Mensuel",
+  "on_demand": "Selon les besoins"
+ },
+ "monate": {
+  "1": "Tous les mois",
+  "12": "Annuel",
+  "one": "Tous les {n} mois",
+  "other": "Tous les {n} mois"
+ },
+ "namen": {
+  "Fahrbahn kontrollieren": "Contrôler la chaussée",
+  "Gehweg / Gehsteig kontrollieren": "Contrôler le trottoir / cheminement piéton",
+  "Radweg kontrollieren": "Contrôler la piste cyclable",
+  "Brücke / Steg – laufende Überwachung": "Pont / passerelle – surveillance courante",
+  "Brücke / Steg – Kontrolle": "Pont / passerelle – contrôle",
+  "Geländer & Absturzsicherung": "Garde-corps et protection antichute",
+  "Verkehrszeichen & Leiteinrichtungen": "Panneaux, balises et glissières",
+  "Kanaldeckel & Einläufe": "Plaques d’égout et avaloirs",
+  "Bewuchs & Sichtfelder": "Végétation et visibilité",
+  "Straßenbeleuchtung": "Éclairage public",
+  "Frühjahrsbegehung (Winterschäden)": "Visite à pied de printemps (dégâts de l’hiver)",
+  "Kontrolle nach Unwetter": "Contrôle après intempéries",
+  "Sonstiges": "Autre"
+ },
+ "galerie": {
+  "one": "[Note de l’application : {n} photo provient de la galerie — pas prise dans l’application]",
+  "other": "[Note de l’application : {n} photos proviennent de la galerie — pas prises dans l’application]"
+ },
+ "beispiel": {
+  "gemeinde": "Commune de Valbourg",
+  "abschnitt": "Passerelle du Moulin",
+  "lage": "Chemin du Moulin, Valbourg",
+  "notiz": "Revêtement glissant par temps humide, planche 7 légèrement desserrée.",
+  "mangel": "Planche 7 cassée, ressaut d’env. 4 cm."
+ }
+}

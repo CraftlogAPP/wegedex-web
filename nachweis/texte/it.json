@@ -1,0 +1,139 @@
+{
+ "keinLink": "Nessun link",
+ "keinLinkText": "Apri il link completo ricevuto nel messaggio.",
+ "weg": "Link non più valido",
+ "wegText": "Questo link è stato revocato. Chiedi un nuovo link all’ufficio che te l’ha inviato.",
+ "pause": "Registro momentaneamente in pausa",
+ "pauseText": "Questo link è al momento in pausa. Le ispezioni sono salvate, nulla è stato eliminato. Contatta {wer}.",
+ "pauseOhne": "Questo link è al momento in pausa. Le ispezioni sono salvate, nulla è stato eliminato. Contatta l’ufficio che ti ha inviato il link.",
+ "unbekannt": "Link sconosciuto",
+ "unbekanntText": "Questo link non esiste. Controlla che sia stato copiato per intero.",
+ "fehler": "Al momento non raggiungibile",
+ "fehlerText": "Impossibile caricare i dati. Riprova più tardi.",
+ "fuss": "Registro di ispezione creato con {app} · un prodotto Dexware.",
+ "fussSiegel": "Alla ricezione, ispezioni e difetti vengono sigillati con l’ora del server e un codice di verifica e non si possono più modificare.",
+ "drucken": "Stampa / salva come PDF",
+ "druckIos": "Come PDF: nella finestra di stampa tocca in alto l’icona di condivisione e salva nell’app File.",
+ "druckPdf": "Come PDF: nella finestra di stampa scegli il salvataggio in PDF al posto di una stampante.",
+ "stand": "Aggiornato al: {zeit}",
+ "nochNicht": "non ancora ispezionato",
+ "zuletzt": "ultima volta {tag}",
+ "beiKontrolle": "all’ispezione del {tag}",
+ "keinZustand": "Nessuno stato rilevato nel periodo.",
+ "keinePunkte": "Nessuna voce di controllo impostata.",
+ "keineKontrollen": "Nessuna ispezione negli ultimi 90 giorni.",
+ "letzte90": "Ispezioni degli ultimi 90 giorni",
+ "aeltere": "Mostra ispezioni precedenti ({n})",
+ "behobene": "Difetti risolti ({n})",
+ "bis": "fino alle {zeit}",
+ "fristSeit": "Scadenza superata dal {tag}",
+ "sicherAm": "messo in sicurezza il {tag}",
+ "gemeldet": "segnalato il {tag}",
+ "behobenAm": "risolto il {tag}",
+ "vorher": "Prima",
+ "nachher": "Dopo",
+ "demo": "Vista di esempio con dati inventati — così l’ufficio comunale vede il link.",
+ "fotoGross": "Foto ingrandita",
+ "vorOrt": "sul posto",
+ "titel": "Registro di ispezione",
+ "nurLesen": "solo lettura",
+ "abschnitt": "Tratto",
+ "mangel": "Difetto",
+ "zustand": "Stato",
+ "verlauf": "Andamento dello stato",
+ "punkte": "Voci di controllo",
+ "offene": "Difetti aperti ({n})",
+ "keineOffenen": "Nessun difetto aperto",
+ "ohnePunkt": "Ispezione sul posto",
+ "fahrt": "Giro di ispezione",
+ "vomAbschnitt": "a {m} m dal tratto",
+ "storniert": "annullata",
+ "sicher": "messo in sicurezza",
+ "nichtSicher": "non messo in sicurezza",
+ "faelligBis": "da fare entro il {tag}",
+ "heute": "da fare oggi",
+ "ueberfaellig": "in ritardo dal {tag}",
+ "fristBis": "Scadenza: {tag}",
+ "foto": "Foto",
+ "fotos": {
+  "one": "{n} foto",
+  "other": "{n} foto"
+ },
+ "KIND": {
+  "road": "Strada",
+  "footpath": "Marciapiede",
+  "cycleway": "Pista ciclabile",
+  "farm_road": "Strada rurale",
+  "bridge": "Ponte / passerella",
+  "square": "Piazza / parcheggio",
+  "other": "Altro"
+ },
+ "CAT": {
+  "pothole": "Buca",
+  "crack": "Crepa / cedimento",
+  "drain": "Chiusino / caditoia",
+  "shoulder": "Banchina",
+  "sign": "Segnale stradale",
+  "vegetation": "Vegetazione / visibilità",
+  "railing": "Parapetto",
+  "other": "Altro"
+ },
+ "SEV": {
+  "danger": "Pericolo",
+  "soon": "Risolvere presto",
+  "watch": "Monitorare"
+ },
+ "COND": {
+  "A": [
+   "Buono",
+   "Nessun danno o solo danni lievi"
+  ],
+  "B": [
+   "Danni",
+   "Danni, uso non compromesso"
+  ],
+  "C": [
+   "Gravi danni",
+   "Gravi danni, uso compromesso"
+  ]
+ },
+ "CAD": {
+  "daily": "Ogni giorno",
+  "weekly": "Ogni settimana",
+  "biweekly": "Ogni 14 giorni",
+  "monthly": "Mensile",
+  "on_demand": "Al bisogno"
+ },
+ "monate": {
+  "1": "Ogni mese",
+  "12": "Annuale",
+  "one": "Ogni mese",
+  "other": "Ogni {n} mesi"
+ },
+ "namen": {
+  "Fahrbahn kontrollieren": "Ispezione carreggiata",
+  "Gehweg / Gehsteig kontrollieren": "Ispezione marciapiede / percorso pedonale",
+  "Radweg kontrollieren": "Ispezione pista ciclabile",
+  "Brücke / Steg – laufende Überwachung": "Ponte / passerella – sorveglianza corrente",
+  "Brücke / Steg – Kontrolle": "Ponte / passerella – ispezione",
+  "Geländer & Absturzsicherung": "Parapetti e protezioni anticaduta",
+  "Verkehrszeichen & Leiteinrichtungen": "Segnaletica e delineatori",
+  "Kanaldeckel & Einläufe": "Chiusini e caditoie",
+  "Bewuchs & Sichtfelder": "Vegetazione e visibilità",
+  "Straßenbeleuchtung": "Illuminazione stradale",
+  "Frühjahrsbegehung (Winterschäden)": "Sopralluogo primaverile a piedi (danni invernali)",
+  "Kontrolle nach Unwetter": "Ispezione dopo il maltempo",
+  "Sonstiges": "Altro"
+ },
+ "galerie": {
+  "one": "[Nota dell’app: {n} foto proviene dalla galleria — non scattata nell’app]",
+  "other": "[Nota dell’app: {n} foto provengono dalla galleria — non scattate nell’app]"
+ },
+ "beispiel": {
+  "gemeinde": "Comune di Valfiorita",
+  "abschnitt": "Passerella Rio Mulino",
+  "lage": "Via Rio Mulino, Valfiorita",
+  "notiz": "Superficie scivolosa sul bagnato, tavola 7 leggermente allentata.",
+  "mangel": "Tavola 7 rotta, dislivello d’inciampo di circa 4 cm."
+ }
+}

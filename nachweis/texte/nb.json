@@ -1,0 +1,139 @@
+{
+ "keinLink": "Ingen lenke",
+ "keinLinkText": "Åpne hele lenken fra meldingen.",
+ "weg": "Lenken er ikke lenger gyldig",
+ "wegText": "Denne lenken er trukket tilbake. Be den som sendte den, om en ny lenke.",
+ "pause": "Rapporten er satt på pause",
+ "pauseText": "Denne lenken er satt på pause for øyeblikket. Kontrollene er lagret, ingenting er slettet. Ta kontakt med {wer}.",
+ "pauseOhne": "Denne lenken er satt på pause for øyeblikket. Kontrollene er lagret, ingenting er slettet. Ta kontakt med den som sendte deg lenken.",
+ "unbekannt": "Ukjent lenke",
+ "unbekanntText": "Denne lenken finnes ikke. Sjekk at hele lenken er kopiert.",
+ "fehler": "Ikke tilgjengelig akkurat nå",
+ "fehlerText": "Dataene kunne ikke lastes inn. Prøv igjen senere.",
+ "fuss": "Kontrollrapport laget med {app} · et produkt fra Dexware.",
+ "fussSiegel": "Kontroller og avvik forsegles ved mottak med servertid og kontrollkode og kan ikke endres i ettertid.",
+ "drucken": "Skriv ut / lagre som PDF",
+ "druckIos": "Som PDF: trykk på deleikonet øverst i utskriftsvinduet og lagre i Filer-appen.",
+ "druckPdf": "Som PDF: velg å lagre som PDF i stedet for en skriver i utskriftsvinduet.",
+ "stand": "Per {zeit}",
+ "nochNicht": "ikke kontrollert ennå",
+ "zuletzt": "sist {tag}",
+ "beiKontrolle": "ved kontrollen {tag}",
+ "keinZustand": "Ingen tilstand er registrert i perioden ennå.",
+ "keinePunkte": "Ingen kontrolloppgaver er lagt inn.",
+ "keineKontrollen": "Ingen kontroller de siste 90 dagene.",
+ "letzte90": "Kontroller de siste 90 dagene",
+ "aeltere": "Vis eldre kontroller ({n})",
+ "behobene": "Utbedrede avvik ({n})",
+ "bis": "til {zeit}",
+ "fristSeit": "Frist overskredet siden {tag}",
+ "sicherAm": "sikret {tag}",
+ "gemeldet": "meldt {tag}",
+ "behobenAm": "utbedret {tag}",
+ "vorher": "Før",
+ "nachher": "Etter",
+ "demo": "Eksempelvisning med oppdiktede data – slik ser kommunen lenken.",
+ "fotoGross": "Stort bilde",
+ "vorOrt": "på stedet",
+ "titel": "Kontrollrapport",
+ "nurLesen": "bare lesing",
+ "abschnitt": "Strekning",
+ "mangel": "Avvik",
+ "zustand": "Tilstand",
+ "verlauf": "Tilstand over tid",
+ "punkte": "Kontrolloppgaver",
+ "offene": "Åpne avvik ({n})",
+ "keineOffenen": "Ingen åpne avvik",
+ "ohnePunkt": "Kontroll på stedet",
+ "fahrt": "Kontrollkjøring",
+ "vomAbschnitt": "{m} m fra strekningen",
+ "storniert": "annullert",
+ "sicher": "sikret",
+ "nichtSicher": "ikke sikret",
+ "faelligBis": "kontrolleres senest {tag}",
+ "heute": "i dag",
+ "ueberfaellig": "forfalt siden {tag}",
+ "fristBis": "Frist: {tag}",
+ "foto": "Bilde",
+ "fotos": {
+  "one": "{n} bilde",
+  "other": "{n} bilder"
+ },
+ "KIND": {
+  "road": "Vei",
+  "footpath": "Fortau / gangvei",
+  "cycleway": "Sykkelvei",
+  "farm_road": "Landbruksvei",
+  "bridge": "Bru / gangbru",
+  "square": "Plass / parkeringsplass",
+  "other": "Annet"
+ },
+ "CAT": {
+  "pothole": "Slaghull",
+  "crack": "Sprekk / setning",
+  "drain": "Kumlokk / sluk",
+  "shoulder": "Veiskulder",
+  "sign": "Trafikkskilt",
+  "vegetation": "Vegetasjon / sikt",
+  "railing": "Rekkverk",
+  "other": "Annet"
+ },
+ "SEV": {
+  "danger": "Fare",
+  "soon": "Utbedre snart",
+  "watch": "Følg med"
+ },
+ "COND": {
+  "A": [
+   "God",
+   "Ingen eller bare små skader"
+  ],
+  "B": [
+   "Skader",
+   "Skader, bruken er ikke påvirket"
+  ],
+  "C": [
+   "Sterkt skadet",
+   "Sterkt skadet, bruken er påvirket"
+  ]
+ },
+ "CAD": {
+  "daily": "Daglig",
+  "weekly": "Ukentlig",
+  "biweekly": "Annenhver uke",
+  "monthly": "Månedlig",
+  "on_demand": "Ved behov"
+ },
+ "monate": {
+  "1": "Hver måned",
+  "12": "Årlig",
+  "one": "Hver måned",
+  "other": "Hver {n}. måned"
+ },
+ "namen": {
+  "Fahrbahn kontrollieren": "Kontroll av kjørebane",
+  "Gehweg / Gehsteig kontrollieren": "Kontroll av gangvei / fortau",
+  "Radweg kontrollieren": "Kontroll av sykkelvei",
+  "Brücke / Steg – laufende Überwachung": "Bru / gangbru – løpende tilsyn",
+  "Brücke / Steg – Kontrolle": "Bru / gangbru – kontroll",
+  "Geländer & Absturzsicherung": "Rekkverk og fallsikring",
+  "Verkehrszeichen & Leiteinrichtungen": "Trafikkskilt og kantstolper",
+  "Kanaldeckel & Einläufe": "Kumlokk og sluk",
+  "Bewuchs & Sichtfelder": "Vegetasjon og siktsoner",
+  "Straßenbeleuchtung": "Veibelysning",
+  "Frühjahrsbegehung (Winterschäden)": "Vårbefaring (vinterskader)",
+  "Kontrolle nach Unwetter": "Kontroll etter uvær",
+  "Sonstiges": "Annet"
+ },
+ "galerie": {
+  "one": "[Merknad fra appen: {n} bilde er fra galleriet — ikke tatt i appen]",
+  "other": "[Merknad fra appen: {n} bilder er fra galleriet — ikke tatt i appen]"
+ },
+ "beispiel": {
+  "gemeinde": "Eksempelvik kommune",
+  "abschnitt": "Gangbru Møllebekken",
+  "lage": "Møllebekkveien, Eksempelvik",
+  "notiz": "Dekket er glatt når det er vått, planke 7 er litt løs.",
+  "mangel": "Planke 7 er brukket, snublekant på ca. 4 cm."
+ }
+}

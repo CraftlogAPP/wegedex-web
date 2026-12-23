@@ -1,0 +1,142 @@
+{
+ "keinLink": "Brak linku",
+ "keinLinkText": "Otwórz pełny link z wiadomości.",
+ "weg": "Link jest już nieważny",
+ "wegText": "Ten link został unieważniony. Poproś o nowy link jednostkę, która go wysłała.",
+ "pause": "Raport chwilowo wstrzymany",
+ "pauseText": "Ten link jest obecnie wstrzymany. Kontrole są zapisane, nic nie zostało usunięte. Kontakt: {wer}.",
+ "pauseOhne": "Ten link jest obecnie wstrzymany. Kontrole są zapisane, nic nie zostało usunięte. Skontaktuj się z jednostką, która wysłała link.",
+ "unbekannt": "Nieznany link",
+ "unbekanntText": "Taki link nie istnieje. Sprawdź, czy został skopiowany w całości.",
+ "fehler": "Chwilowo niedostępne",
+ "fehlerText": "Nie udało się wczytać danych. Spróbuj ponownie później.",
+ "fuss": "Raport z kontroli utworzony w {app} · produkt Dexware.",
+ "fussSiegel": "Kontrole i usterki są przy odbiorze pieczętowane czasem serwera i kodem weryfikacyjnym i nie można ich później zmienić.",
+ "drucken": "Drukuj / zapisz jako PDF",
+ "druckIos": "Jako PDF: w oknie drukowania dotknij u góry ikony udostępniania i zapisz w aplikacji Pliki.",
+ "druckPdf": "Jako PDF: w oknie drukowania wybierz zapis do pliku PDF zamiast drukarki.",
+ "stand": "Stan na: {zeit}",
+ "nochNicht": "jeszcze niekontrolowane",
+ "zuletzt": "ostatnio {tag}",
+ "beiKontrolle": "podczas kontroli {tag}",
+ "keinZustand": "W tym okresie nie zapisano jeszcze stanu.",
+ "keinePunkte": "Brak ustawionych elementów kontroli.",
+ "keineKontrollen": "Brak kontroli w ostatnich 90 dniach.",
+ "letzte90": "Kontrole z ostatnich 90 dni",
+ "aeltere": "Pokaż starsze kontrole ({n})",
+ "behobene": "Usunięte usterki ({n})",
+ "bis": "do {zeit}",
+ "fristSeit": "Po terminie od {tag}",
+ "sicherAm": "zabezpieczono {tag}",
+ "gemeldet": "zgłoszono {tag}",
+ "behobenAm": "usunięto {tag}",
+ "vorher": "Przed naprawą",
+ "nachher": "Po naprawie",
+ "demo": "Widok przykładowy ze zmyślonymi danymi — tak link widzi urząd gminy.",
+ "fotoGross": "Duże zdjęcie",
+ "vorOrt": "na miejscu",
+ "titel": "Raport z kontroli",
+ "nurLesen": "tylko odczyt",
+ "abschnitt": "Odcinek",
+ "mangel": "Usterka",
+ "zustand": "Stan",
+ "verlauf": "Historia stanu",
+ "punkte": "Elementy kontroli",
+ "offene": "Otwarte usterki ({n})",
+ "keineOffenen": "Brak otwartych usterek",
+ "ohnePunkt": "Kontrola na miejscu",
+ "fahrt": "Objazd kontrolny",
+ "vomAbschnitt": "{m} m od odcinka",
+ "storniert": "anulowano",
+ "sicher": "zabezpieczone",
+ "nichtSicher": "niezabezpieczone",
+ "faelligBis": "termin do {tag}",
+ "heute": "na dziś",
+ "ueberfaellig": "zaległe od {tag}",
+ "fristBis": "Termin do {tag}",
+ "foto": "Zdjęcie",
+ "fotos": {
+  "one": "{n} zdjęcie",
+  "few": "{n} zdjęcia",
+  "many": "{n} zdjęć"
+ },
+ "KIND": {
+  "road": "Droga",
+  "footpath": "Chodnik",
+  "cycleway": "Droga rowerowa",
+  "farm_road": "Droga polna",
+  "bridge": "Most / kładka",
+  "square": "Plac / parking",
+  "other": "Inne"
+ },
+ "CAT": {
+  "pothole": "Dziura w jezdni",
+  "crack": "Pęknięcie / zapadnięcie",
+  "drain": "Właz kanałowy / wpust",
+  "shoulder": "Pobocze",
+  "sign": "Znak drogowy",
+  "vegetation": "Roślinność / widoczność",
+  "railing": "Balustrada",
+  "other": "Inne"
+ },
+ "SEV": {
+  "danger": "Niebezpieczeństwo",
+  "soon": "Usunąć wkrótce",
+  "watch": "Obserwować"
+ },
+ "COND": {
+  "A": [
+   "Dobry",
+   "Brak uszkodzeń lub tylko niewielkie"
+  ],
+  "B": [
+   "Uszkodzenia",
+   "Uszkodzenia bez wpływu na użytkowanie"
+  ],
+  "C": [
+   "Poważne uszkodzenia",
+   "Poważne uszkodzenia, użytkowanie ograniczone"
+  ]
+ },
+ "CAD": {
+  "daily": "Codziennie",
+  "weekly": "Co tydzień",
+  "biweekly": "Co 14 dni",
+  "monthly": "Co miesiąc",
+  "on_demand": "W razie potrzeby"
+ },
+ "monate": {
+  "1": "Co miesiąc",
+  "12": "Co rok",
+  "one": "Co miesiąc",
+  "few": "Co {n} miesiące",
+  "many": "Co {n} miesięcy"
+ },
+ "namen": {
+  "Fahrbahn kontrollieren": "Kontrola jezdni",
+  "Gehweg / Gehsteig kontrollieren": "Kontrola chodnika",
+  "Radweg kontrollieren": "Kontrola drogi rowerowej",
+  "Brücke / Steg – laufende Überwachung": "Most / kładka – bieżący nadzór",
+  "Brücke / Steg – Kontrolle": "Most / kładka – kontrola",
+  "Geländer & Absturzsicherung": "Balustrady i zabezpieczenia przed upadkiem",
+  "Verkehrszeichen & Leiteinrichtungen": "Znaki drogowe, słupki i bariery",
+  "Kanaldeckel & Einläufe": "Włazy kanałowe i wpusty",
+  "Bewuchs & Sichtfelder": "Roślinność i pola widoczności",
+  "Straßenbeleuchtung": "Oświetlenie uliczne",
+  "Frühjahrsbegehung (Winterschäden)": "Obchód wiosenny (szkody zimowe)",
+  "Kontrolle nach Unwetter": "Kontrola po nawałnicy",
+  "Sonstiges": "Inne"
+ },
+ "galerie": {
+  "one": "[Uwaga aplikacji: {n} zdjęcie pochodzi z galerii — nie zostało zrobione w aplikacji]",
+  "few": "[Uwaga aplikacji: {n} zdjęcia pochodzą z galerii — nie zostały zrobione w aplikacji]",
+  "many": "[Uwaga aplikacji: {n} zdjęć pochodzi z galerii — nie zostały zrobione w aplikacji]"
+ },
+ "beispiel": {
+  "gemeinde": "Gmina Przykładowo",
+  "abschnitt": "Kładka na Młynówce",
+  "lage": "ul. Młyńska, Przykładowo",
+  "notiz": "Nawierzchnia śliska, gdy jest mokro, deska 7 lekko poluzowana.",
+  "mangel": "Deska 7 złamana, próg grożący potknięciem ok. 4 cm."
+ }
+}

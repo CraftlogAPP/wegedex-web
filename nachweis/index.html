@@ -81,6 +81,8 @@
     .skel { height: 18px; border-radius: 8px; background: var(--soft); margin: 10px 0; animation: pulse 1.2s infinite ease-in-out; }
     @keyframes pulse { 50% { opacity: .5; } }
     @media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+    /* Inter liegt nur mit den Buchstaben für Westeuropa bei; sonst stünden zwei Schriften in einem Wort */
+    html.sys body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
     /* Drucken / als PDF speichern: Knopf am Bildschirm, eigene Druckansicht (alles aufgeklappt, alle Kontrollen) */
     .druck { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: -8px 0 8px; }
     .druck button { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
@@ -144,12 +146,49 @@
   const configured = !SUPABASE_URL.startsWith('__');
   const TZ = 'Europe/Berlin';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const fmtDay = (iso) => new Intl.DateTimeFormat('de-DE', { timeZone: TZ, weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(iso));
-  const fmtTime = (iso) => new Intl.DateTimeFormat('de-DE', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
-  const fmtDate = (d) => { const [y, m, t] = String(d).slice(0, 10).split('-'); return `${t}.${m}.${y}`; };
+  const fmtDay = (iso) => new Intl.DateTimeFormat(LOC[sprache], { timeZone: TZ, weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(iso));
+  const fmtTime = (iso) => new Intl.DateTimeFormat(LOC[sprache], { timeZone: TZ, hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+  const fmtDate = (d) => { const [y, m, t] = String(d).slice(0, 10).split('-'); return X ? tagMonat(d, { year: 'numeric' }) : `${t}.${m}.${y}`; };
+  const tagMonat = (d, mehr) => new Intl.DateTimeFormat(LOC[sprache], { timeZone: 'UTC', day: '2-digit', month: '2-digit', ...mehr }).format(new Date(String(d).slice(0, 10) + 'T00:00:00Z'));
+  const fmtKurz = (d) => (X ? tagMonat(d) : fmtDate(d).slice(0, 6));
   // Berliner Kalendertag JJJJ-MM-TT (nie toISOString — das wäre der UTC-Tag)
   const dayKey = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
   const today = dayKey(new Date().toISOString());
+
+  // Sprache: Die App schreibt sie in den Link (…/nachweis/?l=fr#<token>, mobile/src/types.ts shareUrl). Ohne Angabe bleibt die
+  // Seite deutsch, Wort für Wort wie bisher. Texte: texte/<sprache>.json, gebaut aus dem Wörterbuch der App.
+  const LOC = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', it: 'it-IT', nl: 'nl-NL', pl: 'pl-PL', cs: 'cs-CZ', hu: 'hu-HU', ro: 'ro-RO', bg: 'bg-BG', fi: 'fi-FI', sv: 'sv-SE', nb: 'nb-NO', da: 'da-DK' };
+  let sprache = 'de';
+  let X = null; // Texte der anderen Sprache; null = Deutsch
+  /** Deutscher Text wie bisher oder der Text der Sprache aus dem Link; {platzhalter} werden eingesetzt. */
+  const T = (de, k, w) => (X ? String(X[k]).replace(/\{(\w+)\}/g, (_, n) => (w && w[n] != null ? w[n] : '')) : de);
+  async function spracheLaden() {
+    const l = new URLSearchParams(location.search).get('l') || '';
+    if (l === 'de' || !Object.prototype.hasOwnProperty.call(LOC, l)) return;
+    try {
+      const res = await fetch(`/nachweis/texte/${l}.json?v=1`);
+      if (!res.ok) return;
+      X = await res.json();
+    } catch { return; } // ohne Texte bleibt die Seite deutsch
+    sprache = l;
+    document.documentElement.lang = l;
+    if (/^(pl|cs|hu|ro|bg)$/.test(l)) document.documentElement.classList.add('sys');
+    document.title = `${X.titel} · WegeDex`;
+    document.querySelector('#zoom img').alt = X.fotoGross;
+    for (const k in KIND) KIND[k] = X.KIND[k];
+    for (const k in CAT) CAT[k] = X.CAT[k];
+    for (const k in CAD) CAD[k] = X.CAD[k];
+    for (const k in SEV) SEV[k][0] = X.SEV[k];
+    for (const k in COND) [COND[k][0], COND[k][1]] = X.COND[k];
+  }
+  /** „3 Fotos“ in der Mehrzahl der Sprache */
+  const mehrzahl = (formen, n) => (formen[new Intl.PluralRules(sprache).select(n)] || formen.other || Object.values(formen).pop()).replace('{n}', n);
+  /** Kontrollpunkt aus einer Vorlage: gespeichert ist der deutsche Name, eigene Namen bleiben wie eingetippt (App: lib/gespeichert.ts) */
+  const punktName = (n) => (X && Object.prototype.hasOwnProperty.call(X.namen, n) ? X.namen[n] : n);
+  /** Notiz: feste Vermerke der App übersetzen, der Rest bleibt wie eingetippt (App: lib/vermerke.ts) */
+  const notiz = (n) => (X && n ? String(n)
+    .replace(/\[Hinweis der App: (?:(\d+) Fotos stammen|1 Foto stammt) aus der Galerie — nicht in der App aufgenommen\]/g, (_, z) => mehrzahl(X.galerie, Number(z || 1)))
+    .replace(/^Kontrollfahrt(?= · |$)/, () => X.fahrt) : n);
 
   // Bezeichnungen wie in der App (mobile/src/types.ts, lib/turnus.ts)
   const KIND = { road: 'Straße', footpath: 'Gehweg', cycleway: 'Radweg', farm_road: 'Güterweg', bridge: 'Brücke / Steg', square: 'Platz / Parkplatz', other: 'Sonstiges' };
@@ -157,36 +196,39 @@
   const SEV = { danger: ['Gefahr', 'red', '--red'], soon: ['Bald beheben', 'amber', '--amber'], watch: ['Beobachten', 'grey', '--border'] };
   const COND = { A: ['Gut', 'Keine oder nur geringe Schäden', 'ok'], B: ['Schäden', 'Schäden, Nutzung nicht beeinträchtigt', 'open'], C: ['Stark beschädigt', 'Stark beschädigt, Nutzung beeinträchtigt', 'bad'] };
   const CAD = { daily: 'Täglich', weekly: 'Wöchentlich', biweekly: 'Alle 14 Tage', monthly: 'Monatlich', on_demand: 'Nach Bedarf' };
-  const cadText = (c) => c.cadence === 'interval' && c.interval_months ? (c.interval_months === 1 ? 'Jeden Monat' : c.interval_months === 12 ? 'Jährlich' : `Alle ${c.interval_months} Monate`) : (CAD[c.cadence] || '');
+  const cadText = (c) => c.cadence === 'interval' && c.interval_months ? X ? X.monate[c.interval_months] || mehrzahl(X.monate, c.interval_months) : (c.interval_months === 1 ? 'Jeden Monat' : c.interval_months === 12 ? 'Jährlich' : `Alle ${c.interval_months} Monate`) : (CAD[c.cadence] || '');
 
   // Drucken / als PDF: Hinweis je Gerät (iPhone hat im Druckfenster kein „Als PDF speichern“, dort über „Teilen“)
   const druckHinweis = () => {
     const ua = navigator.userAgent || '';
-    if (/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'Als PDF: im Druckfenster oben auf das Teilen-Symbol tippen → „In Dateien sichern“.';
-    if (/Android/i.test(ua)) return 'Als PDF: im Druckdialog als Drucker „Als PDF speichern“ wählen.';
-    return 'Im Druckdialog „Als PDF speichern“ wählen.';
+    if (/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return T('Als PDF: im Druckfenster oben auf das Teilen-Symbol tippen → „In Dateien sichern“.', 'druckIos');
+    if (/Android/i.test(ua)) return T('Als PDF: im Druckdialog als Drucker „Als PDF speichern“ wählen.', 'druckPdf');
+    return T('Im Druckdialog „Als PDF speichern“ wählen.', 'druckPdf');
   };
-  const fmtStand = (d) => new Intl.DateTimeFormat('de-DE', { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(d);
+  const fmtStand = (d) => new Intl.DateTimeFormat(LOC[sprache], { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(d);
   const DRUCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
 
+  const zuletztText = (c) => T(`zuletzt ${fmtDate(c.last_done)}`, 'zuletzt', { tag: fmtDate(c.last_done) });
   function faellig(c) {
-    if (c.cadence !== 'interval' || !c.next_due) return { text: c.last_done ? `zuletzt ${fmtDate(c.last_done)}` : 'noch nicht kontrolliert', cls: 'neutral' };
-    if (c.next_due < today) return { text: `überfällig seit ${fmtDate(c.next_due)}`, cls: 'bad' };
-    if (c.next_due === today) return { text: 'heute fällig', cls: 'open' };
-    return { text: `fällig bis ${fmtDate(c.next_due)}`, cls: 'ok' };
+    if (c.cadence !== 'interval' || !c.next_due) return { text: c.last_done ? zuletztText(c) : T('noch nicht kontrolliert', 'nochNicht'), cls: 'neutral' };
+    if (c.next_due < today) return { text: T(`überfällig seit ${fmtDate(c.next_due)}`, 'ueberfaellig', { tag: fmtDate(c.next_due) }), cls: 'bad' };
+    if (c.next_due === today) return { text: T('heute fällig', 'heute'), cls: 'open' };
+    return { text: T(`fällig bis ${fmtDate(c.next_due)}`, 'faelligBis', { tag: fmtDate(c.next_due) }), cls: 'ok' };
   }
 
   function state(title, text) {
     $app.innerHTML = `<div class="state"><h1>${esc(title)}</h1><p>${esc(text)}</p></div>` + foot();
   }
   function foot() {
-    return `<p class="foot">Kontrollnachweis erstellt mit <a href="https://wegedex.dexware.app/" rel="noopener">WegeDex</a> · ein Produkt von Dexware.<br>
+    const app = '<a href="https://wegedex.dexware.app/" rel="noopener">WegeDex</a>';
+    if (X) return `<p class="foot">${T('', 'fuss', { app })}<br>\n      ${esc(X.fussSiegel)}</p>`;
+    return `<p class="foot">Kontrollnachweis erstellt mit ${app} · ein Produkt von Dexware.<br>
       Kontrollen und Mängel werden beim Eingang mit Serverzeit und Prüfcode versiegelt und lassen sich nicht nachträglich ändern.</p>`;
   }
 
   async function load() {
-    if (!token && configured) return state('Kein Link', 'Bitte den vollständigen Link aus der Nachricht öffnen.');
-    if (!configured || token === 'demo') { geladen = new Date(); return await render(DEMO, true); }
+    if (!token && configured) return state(T('Kein Link', 'keinLink'), T('Bitte den vollständigen Link aus der Nachricht öffnen.', 'keinLinkText'));
+    if (!configured || token === 'demo') { geladen = new Date(); return await render(X ? beispielAndereSprache() : DEMO, true); }
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/share_link_view`, {
         method: 'POST',
@@ -197,17 +239,17 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const v = await res.json();
       if (!v || v.ok !== true) {
-        if (v && v.reason === 'revoked') return state('Link nicht mehr gültig', 'Dieser Link wurde widerrufen. Bitte frag beim Bauhof bzw. der zuständigen Stelle nach einem neuen Link.');
+        if (v && v.reason === 'revoked') return state(T('Link nicht mehr gültig', 'weg'), T('Dieser Link wurde widerrufen. Bitte frag beim Bauhof bzw. der zuständigen Stelle nach einem neuen Link.', 'wegText'));
         if (v && v.reason === 'paused') {
-          const wer = v.org && typeof v.org.name === 'string' && v.org.name.trim() ? v.org.name.trim() : 'dem Bauhof bzw. der zuständigen Stelle';
-          return state('Nachweis gerade pausiert', `Dieser Link ist derzeit pausiert. Die Kontrollen sind gespeichert, nichts wurde gelöscht. Bitte wende dich an ${wer}.`);
+          const wer = v.org && typeof v.org.name === 'string' && v.org.name.trim() ? v.org.name.trim() : '';
+          return state(T('Nachweis gerade pausiert', 'pause'), T(`Dieser Link ist derzeit pausiert. Die Kontrollen sind gespeichert, nichts wurde gelöscht. Bitte wende dich an ${wer || 'den Bauhof bzw. die zuständige Stelle'}.`, wer ? 'pauseText' : 'pauseOhne', { wer }));
         }
-        return state('Link unbekannt', 'Diesen Link gibt es nicht. Bitte prüfe, ob er vollständig kopiert wurde.');
+        return state(T('Link unbekannt', 'unbekannt'), T('Diesen Link gibt es nicht. Bitte prüfe, ob er vollständig kopiert wurde.', 'unbekanntText'));
       }
       geladen = new Date();
       await render(v, false);
     } catch (e) {
-      state('Gerade nicht erreichbar', 'Die Daten konnten nicht geladen werden. Bitte später noch einmal versuchen.');
+      state(T('Gerade nicht erreichbar', 'fehler'), T('Die Daten konnten nicht geladen werden. Bitte später noch einmal versuchen.', 'fehlerText'));
     }
   }
 
@@ -223,7 +265,7 @@
   let stand = { zeit: 0, demo: true };  // wann gezeichnet (Foto-Links noch frisch?)
   let geladen = new Date();             // wann die Daten geholt wurden (Druck: „Stand“)
   async function render(v, demo) {
-    document.title = `${v.property?.name ?? 'Abschnitt'} · Kontrollnachweis`;
+    document.title = `${v.property?.name ?? T('Abschnitt', 'abschnitt')} · ${T('Kontrollnachweis', 'titel')}`;
     stand = { zeit: Date.now(), demo };
     const ops = v.operations || [];
     const defects = v.defects || [];
@@ -238,7 +280,8 @@
     const photos = (list, cap) => {
       const arr = (list || []).filter((p) => typeof p === 'string');
       const imgs = arr.map((p) => urls[p.replace(/^storage:/, '')]).filter((u) => typeof u === 'string' && /^https:\/\//.test(u));
-      if (imgs.length) return `<div class="photos">${cap ? `<span class="cap">${esc(cap)}</span>` : ''}${imgs.map((u) => `<img src="${esc(u)}" alt="Foto" loading="lazy" />`).join('')}</div>`;
+      if (imgs.length) return `<div class="photos">${cap ? `<span class="cap">${esc(cap)}</span>` : ''}${imgs.map((u) => `<img src="${esc(u)}" alt="${T('Foto', 'foto')}" loading="lazy" />`).join('')}</div>`;
+      if (X && arr.length) return `<span>📷 ${esc(mehrzahl(X.fotos, arr.length))}${cap ? ' · ' + esc(cap) : ''}</span>`;
       return arr.length ? `<span>📷 ${arr.length} ${arr.length === 1 ? 'Foto' : 'Fotos'}${cap ? ' ' + esc(cap.toLowerCase()) : ''}</span>` : '';
     };
 
@@ -248,15 +291,15 @@
     const zstHtml = letzte ? `
       <div class="zst"><span class="big ${COND[letzte.condition][2]}">${esc(letzte.condition)}</span>
         <div><div class="l">${esc(COND[letzte.condition][0])}</div>
-        <div class="m">${esc(COND[letzte.condition][1])} · bei der Kontrolle am ${esc(fmtDate(dayKey(letzte.started_at)))}</div></div></div>
-      ${mitZustand.length > 1 ? `<div class="hist" aria-label="Zustand im Verlauf">${mitZustand.slice(0, 8).reverse().map((o) =>
-        `<span class="${COND[o.condition][2]}">${esc(o.condition)} · ${esc(fmtDate(dayKey(o.started_at)).slice(0, 6))}</span>`).join('')}</div>` : ''}`
-      : '<p class="empty">Im Zeitraum noch kein Zustand erfasst.</p>';
+        <div class="m">${esc(COND[letzte.condition][1])} · ${esc(T(`bei der Kontrolle am ${fmtDate(dayKey(letzte.started_at))}`, 'beiKontrolle', { tag: fmtDate(dayKey(letzte.started_at)) }))}</div></div></div>
+      ${mitZustand.length > 1 ? `<div class="hist" aria-label="${esc(T('Zustand im Verlauf', 'verlauf'))}">${mitZustand.slice(0, 8).reverse().map((o) =>
+        `<span class="${COND[o.condition][2]}">${esc(o.condition)} · ${esc(fmtKurz(dayKey(o.started_at)))}</span>`).join('')}</div>` : ''}`
+      : `<p class="empty">${esc(T('Im Zeitraum noch kein Zustand erfasst.', 'keinZustand'))}</p>`;
 
     const cpHtml = cps.length
-      ? cps.map((c) => { const f = faellig(c); const zuletzt = c.cadence === 'interval' && c.last_done ? ` · zuletzt ${fmtDate(c.last_done)}` : '';
-          return `<div class="si"><span class="n">${esc(c.name)}</span><span class="pill ${f.cls}">${esc(f.text)}</span><span class="c">${esc(cadText(c) + zuletzt)}</span></div>`; }).join('')
-      : '<p class="empty">Keine Kontrollpunkte hinterlegt.</p>';
+      ? cps.map((c) => { const f = faellig(c); const zuletzt = c.cadence === 'interval' && c.last_done ? ` · ${zuletztText(c)}` : '';
+          return `<div class="si"><span class="n">${esc(punktName(c.name))}</span><span class="pill ${f.cls}">${esc(f.text)}</span><span class="c">${esc(cadText(c) + zuletzt)}</span></div>`; }).join('')
+      : `<p class="empty">${esc(T('Keine Kontrollpunkte hinterlegt.', 'keinePunkte'))}</p>`;
 
     // Kontrollen nach Berliner Tag. Am Bildschirm die ersten `shown`, der Rest nur im Druck (Klasse „spaeter“).
     const groups = [];
@@ -270,65 +313,65 @@
       <div class="op ${o.canceled ? 'canceled' : ''}${i >= shown ? ' spaeter' : ''}">
         <div class="t">${esc(fmtTime(o.started_at))}</div>
         <div>
-          <div class="s">${esc((o.services || []).join(' · ') || 'Kontrolle vor Ort')}</div>
+          <div class="s">${esc((o.services || []).map(punktName).join(' · ') || T('Kontrolle vor Ort', 'ohnePunkt'))}</div>
           <div class="m">
-            ${COND[o.condition] ? `<span class="tag ${COND[o.condition][2] === 'ok' ? 'green' : COND[o.condition][2] === 'open' ? 'amber' : 'red'}">Zustand ${esc(o.condition)} · ${esc(COND[o.condition][0])}</span>` : ''}
-            ${o.run ? '<span class="tag grey">Kontrollfahrt</span>' : ''}
+            ${COND[o.condition] ? `<span class="tag ${COND[o.condition][2] === 'ok' ? 'green' : COND[o.condition][2] === 'open' ? 'amber' : 'red'}">${esc(T('Zustand', 'zustand'))} ${esc(o.condition)} · ${esc(COND[o.condition][0])}</span>` : ''}
+            ${o.run ? `<span class="tag grey">${esc(T('Kontrollfahrt', 'fahrt'))}</span>` : ''}
             ${o.by ? `<span>${esc(o.by)}</span>` : ''}
-            ${o.gps ? `<span>✓ vor Ort${o.distance_m != null ? ` (${Math.round(o.distance_m)} m vom Abschnitt)` : ''}</span>` : ''}
-            ${o.ended_at ? `<span>bis ${esc(fmtTime(o.ended_at))}</span>` : ''}
+            ${o.gps ? `<span>✓ ${esc(T('vor Ort', 'vorOrt'))}${o.distance_m != null ? ` (${esc(T(`${Math.round(o.distance_m)} m vom Abschnitt`, 'vomAbschnitt', { m: Math.round(o.distance_m) }))})` : ''}</span>` : ''}
+            ${o.ended_at ? `<span>${esc(T(`bis ${fmtTime(o.ended_at)}`, 'bis', { zeit: fmtTime(o.ended_at) }))}</span>` : ''}
             ${photos(o.photos)}
-            ${o.canceled ? `<span class="tag red">storniert${o.cancel_reason ? ': ' + esc(o.cancel_reason) : ''}</span>` : ''}
+            ${o.canceled ? `<span class="tag red">${esc(T('storniert', 'storniert'))}${o.cancel_reason ? ': ' + esc(o.cancel_reason) : ''}</span>` : ''}
           </div>
-          ${o.notes ? `<div class="note">${esc(o.notes)}</div>` : ''}
+          ${o.notes ? `<div class="note">${esc(notiz(o.notes))}</div>` : ''}
         </div>
-      </div>`).join('')}</div></div>`).join('') : '<div class="card"><p class="empty">In den letzten 90 Tagen noch keine Kontrollen.</p></div>';
+      </div>`).join('')}</div></div>`).join('') : `<div class="card"><p class="empty">${esc(T('In den letzten 90 Tagen noch keine Kontrollen.', 'keineKontrollen'))}</p></div>`;
 
     const fristText = (d) => {
       if (!d.due_on || d.status !== 'open') return '';
-      if (d.due_on < today) return `<span class="tag red">Frist überschritten seit ${esc(fmtDate(d.due_on))}</span>`;
-      return `<span>Frist bis ${esc(fmtDate(d.due_on))}</span>`;
+      if (d.due_on < today) return `<span class="tag red">${esc(T(`Frist überschritten seit ${fmtDate(d.due_on)}`, 'fristSeit', { tag: fmtDate(d.due_on) }))}</span>`;
+      return `<span>${esc(T(`Frist bis ${fmtDate(d.due_on)}`, 'fristBis', { tag: fmtDate(d.due_on) }))}</span>`;
     };
     const sichText = (d) => d.severity !== 'danger' || d.status !== 'open' ? ''
-      : d.secured || d.secured_at ? `<span class="tag green">abgesichert${d.secured_at ? ' ' + esc(fmtDate(dayKey(d.secured_at))) : ''}</span>` : '<span class="tag red">nicht abgesichert</span>';
+      : d.secured || d.secured_at ? `<span class="tag green">${esc(d.secured_at ? T(`abgesichert ${fmtDate(dayKey(d.secured_at))}`, 'sicherAm', { tag: fmtDate(dayKey(d.secured_at)) }) : T('abgesichert', 'sicher'))}</span>` : `<span class="tag red">${esc(T('nicht abgesichert', 'nichtSicher'))}</span>`;
     const defHtml = (list) => list.map((d) => { const s = SEV[d.severity] || SEV.soon; return `
       <div class="def" style="--c: var(${d.status === 'open' ? s[2] : '--border'})">
         <div class="tags"><span class="tag ${d.status === 'open' ? s[1] : 'grey'}">${esc(s[0])}</span>${d.category && d.category !== 'other' ? `<span class="tag grey">${esc(CAT[d.category] || '')}</span>` : ''}</div>
-        <div class="x">${esc(d.text || CAT[d.category] || 'Mangel')}</div>
-        <div class="m"><span>gemeldet ${esc(fmtDate(dayKey(d.created_at)))}${d.by ? ' · ' + esc(d.by) : ''}</span>${fristText(d)}${sichText(d)}
-          ${d.status !== 'open' && d.resolved_at ? `<span>behoben ${esc(fmtDate(dayKey(d.resolved_at)))}${d.resolved_note ? ': ' + esc(d.resolved_note) : ''}</span>` : ''}</div>
-        ${photos(d.photos, (d.resolved_photos || []).length ? 'Vorher' : '')}
-        ${photos(d.resolved_photos, 'Nachher')}
+        <div class="x">${esc(d.text || CAT[d.category] || T('Mangel', 'mangel'))}</div>
+        <div class="m"><span>${esc(T(`gemeldet ${fmtDate(dayKey(d.created_at))}`, 'gemeldet', { tag: fmtDate(dayKey(d.created_at)) }))}${d.by ? ' · ' + esc(d.by) : ''}</span>${fristText(d)}${sichText(d)}
+          ${d.status !== 'open' && d.resolved_at ? `<span>${esc(T(`behoben ${fmtDate(dayKey(d.resolved_at))}`, 'behobenAm', { tag: fmtDate(dayKey(d.resolved_at)) }))}${d.resolved_note ? ': ' + esc(d.resolved_note) : ''}</span>` : ''}</div>
+        ${photos(d.photos, (d.resolved_photos || []).length ? T('Vorher', 'vorher') : '')}
+        ${photos(d.resolved_photos, T('Nachher', 'nachher'))}
       </div>`; }).join('');
 
     const kind = KIND[v.property?.kind] || '';
     $app.innerHTML = `
-      ${demo ? '<div class="demo">Beispiel-Ansicht mit erfundenen Daten — so sieht das Gemeindeamt den Link.</div>' : ''}
+      ${demo ? `<div class="demo">${esc(T('Beispiel-Ansicht mit erfundenen Daten — so sieht das Gemeindeamt den Link.', 'demo'))}</div>` : ''}
       <header class="top">
         <img class="brand" src="/wegedex-icon.png" alt="" onerror="this.style.display='none'" />
-        <div><div class="org">${esc(v.org?.name || '')}</div><div class="kind">Kontrollnachweis · nur lesen</div></div>
+        <div><div class="org">${esc(v.org?.name || '')}</div><div class="kind">${esc(T('Kontrollnachweis', 'titel'))} · ${esc(T('nur lesen', 'nurLesen'))}</div></div>
       </header>
-      <h1>${esc(v.property?.name || 'Abschnitt')}</h1>
+      <h1>${esc(v.property?.name || T('Abschnitt', 'abschnitt'))}</h1>
       <p class="addr">${esc([kind, v.property?.address].filter(Boolean).join(' · '))}</p>
-      <p class="stand nur-druck">Stand: ${esc(fmtStand(geladen))} Uhr</p>
+      <p class="stand nur-druck">${esc(T(`Stand: ${fmtStand(geladen)} Uhr`, 'stand', { zeit: fmtStand(geladen) }))}</p>
       <div class="druck nicht-druck">
-        <button type="button" id="drucken">${DRUCK_SVG}Drucken / als PDF speichern</button>
+        <button type="button" id="drucken">${DRUCK_SVG}${esc(T('Drucken / als PDF speichern', 'drucken'))}</button>
         <span class="hint">${esc(druckHinweis())}</span>
       </div>
 
-      <h2>Zustand</h2>
+      <h2>${esc(T('Zustand', 'zustand'))}</h2>
       <div class="card">${zstHtml}</div>
 
-      <h2>Kontrollpunkte</h2>
+      <h2>${esc(T('Kontrollpunkte', 'punkte'))}</h2>
       <div class="card">${cpHtml}</div>
 
-      <h2>Offene Mängel (${openDef.length})</h2>
-      <div class="card">${openDef.length ? defHtml(openDef) : '<p class="empty">Keine offenen Mängel.</p>'}</div>
-      ${doneDef.length ? `<details><summary>Behobene Mängel (${doneDef.length})</summary><div class="card">${defHtml(doneDef)}</div></details>` : ''}
+      <h2>${esc(T(`Offene Mängel (${openDef.length})`, 'offene', { n: openDef.length }))}</h2>
+      <div class="card">${openDef.length ? defHtml(openDef) : `<p class="empty">${esc(T('Keine offenen Mängel.', 'keineOffenen'))}</p>`}</div>
+      ${doneDef.length ? `<details><summary>${esc(T(`Behobene Mängel (${doneDef.length})`, 'behobene', { n: doneDef.length }))}</summary><div class="card">${defHtml(doneDef)}</div></details>` : ''}
 
-      <h2>Kontrollen der letzten 90 Tage</h2>
+      <h2>${esc(T('Kontrollen der letzten 90 Tage', 'letzte90'))}</h2>
       ${opHtml}
-      ${ops.length > shown ? `<button class="more" type="button" id="more">Ältere Kontrollen zeigen (${ops.length - shown})</button>` : ''}
+      ${ops.length > shown ? `<button class="more" type="button" id="more">${esc(T(`Ältere Kontrollen zeigen (${ops.length - shown})`, 'aeltere', { n: ops.length - shown }))}</button>` : ''}
       ${foot()}`;
     const more = document.getElementById('more');
     if (more) more.addEventListener('click', () => { shown += 30; render(v, demo); });
@@ -393,7 +436,19 @@
     ],
   };
 
-  load();
+  function beispielAndereSprache() {
+    const b = X.beispiel;
+    const d = structuredClone(DEMO);
+    d.org.name = b.gemeinde;
+    Object.assign(d.property, { name: b.abschnitt, address: b.lage });
+    const unwetter = (n) => (n === 'Kontrolle nach Starkregen' ? 'Kontrolle nach Unwetter' : n);
+    d.checkpoints.forEach((c) => { c.name = unwetter(c.name); });
+    d.operations.forEach((o) => { o.services = o.services.map(unwetter); if (o.notes) o.notes = b.notiz; });
+    d.defects.forEach((m) => { m.text = m.category === 'other' ? b.mangel : ''; if (m.resolved_note) m.resolved_note = ''; });
+    return d;
+  }
+
+  spracheLaden().then(load);
   window.addEventListener('hashchange', () => location.reload());
   </script>
 </body>
