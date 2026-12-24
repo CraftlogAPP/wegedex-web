@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="cs" class="dxu dxu-recht">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smazat účet a údaje — WegeDex</title>
+  <meta name="description" content="Smazání účtu ve WegeDex: krok za krokem, jak se smaže účet a údaje k němu uložené." />
+<meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0E1114" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="canonical" href="https://wegedex.dexware.app/cs/delete-account.html" />
+  <style>
+    :root {
+      --bg: #0E1114; --surface: #161A1F; --border: #2A3038;
+      --text: #ECEFF3; --muted: #9AA3AE; --accent: #FBBF24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 64px; }
+    header { padding: 28px 0; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 36px; height: 36px; border-radius: 9px; display: block; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    a { color: #FCD34D; }
+    h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin: 18px 0 6px; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+    @media (max-width: 480px) { h1 { font-size: 22px; } }
+    h2 { font-size: 18px; font-weight: 700; margin: 28px 0 8px; }
+    h3 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
+    p { font-size: 15px; margin-bottom: 8px; }
+    ul { margin: 8px 0 8px 22px; }
+    li { font-size: 15px; margin-bottom: 5px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .stand { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .note { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: var(--muted); }
+    .btn { display: inline-block; background: var(--accent); color: #1C1300; font-weight: 700; text-decoration: none; padding: 10px 18px; border-radius: 10px; }
+    .back { display: inline-block; margin-top: 32px; }
+  </style>
+  <!-- dxu:start --><link rel="preload" href="/assets/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin /><link rel="stylesheet" href="/assets/seiten.css?v=2112a" /><script src="/assets/seiten.js?v=2112a" data-inhalt="Na této stránce" defer></script><!-- dxu:ende -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WegeDex" />
+  <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:title" content="Smazat účet a údaje — WegeDex" />
+  <meta property="og:description" content="Smazání účtu ve WegeDex: krok za krokem, jak se smaže účet a údaje k němu uložené." />
+  <meta property="og:url" content="https://wegedex.dexware.app/cs/delete-account.html" />
+  <meta property="og:image" content="https://wegedex.dexware.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://wegedex.dexware.app/cs/delete-account.html#webpage","url":"https://wegedex.dexware.app/cs/delete-account.html","name":"Smazat účet a údaje","description":"Smazání účtu ve WegeDex: krok za krokem, jak se smaže účet a údaje k němu uložené.","inLanguage":"cs","isPartOf":{"@type":"WebSite","url":"https://wegedex.dexware.app/","name":"WegeDex"},"publisher":{"@type":"Organization","@id":"https://dexware.app/#organization","name":"Dexware","url":"https://dexware.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WegeDex","item":"https://wegedex.dexware.app/"},{"@type":"ListItem","position":2,"name":"Smazat účet a údaje","item":"https://wegedex.dexware.app/cs/delete-account.html"}]}]}</script>
+  <style>
+    .translation { border-left: 3px solid var(--akz); background: color-mix(in oklab, var(--akz) 10%, transparent); border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 20px 0 8px; }
+    nav.langs { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--linie); display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 14px; }
+    nav.langs :is(a, span) { padding: 6px 0; }
+    nav.langs [aria-current] { color: var(--tinte); font-weight: 600; }
+    .zurueck { margin-top: 36px; }
+  </style>
+</head>
+<body>
+<!-- dxu:kopf --><div class="dxu-top"><div class="dxu-in"><a class="dxu-brand" href="/"><img src="/assets/apps/wegedex-192.webp" alt="" width="34" height="34" /><span>Wege<b>Dex</b></span></a><div class="dxu-lang"><a class="lang-switch" href="/konto-loeschung.html" hreflang="de" lang="de">Deutsch</a></div></div><i class="dxu-lesen" aria-hidden="true"></i></div><nav class="dxu-reiter" aria-label="Právní informace"><div><a href="/cs/privacy.html">Zásady ochrany osobních údajů</a><a href="/cs/terms.html">Všeobecné obchodní podmínky</a><a href="/cs/imprint.html">Provozovatel</a><a href="/cs/dpa.html">Smlouva o zpracování osobních údajů</a><span aria-current="page">Smazat účet a údaje</span></div></nav><!-- /dxu:kopf -->
+
+  <div class="wrap" role="main">
+        <p class="translation" role="note">Toto je překlad z němčiny. <a href="/konto-loeschung.html" hreflang="de">Otevřít německé znění</a></p>
+<h1>Smazat účet a data</h1>
+    <p class="stand">Stav: prosinec 2026</p>
+    <p>Tato stránka vysvětluje, jak můžete jako uživatel aplikace <strong>WegeDex</strong> smazat svůj účet a související údaje.</p>
+
+    <h2>Přímo v aplikaci (doporučeno)</h2>
+    <p>V aplikaci otevřete <strong>Více → Nastavení → Smazat účet</strong>. Váš účet a všechna data v cloudu budou okamžitě a trvale smazána. Jste-li majitelem s týmem, nejprve odeberte členy týmu v <strong>Více → Tým</strong>; členové týmu mohou firmu kdykoli sami opustit. Smaže-li člen týmu svůj účet, jeho záznamy zůstanou firmě, viz níže.</p>
+    <p><strong>Běžící předplatné:</strong> smazáním účtu předplatné nekončí. Zrušte je prosím samostatně: při nákupu v aplikaci v Google Play (Profil → Platby a předplatné → Předplatné), při nákupu na fakturu e-mailem na adresu <a href="mailto:support@dexware.app">support@dexware.app</a>.</p>
+
+    <h2>Případně e-mailem</h2>
+    <p>Pošlete e-mail s předmětem <strong>„Konto löschen“ („Smazat účet“)</strong> na adresu:</p>
+    <p><a class="btn" href="mailto:support@dexware.app?subject=Konto%20l%C3%B6schen%20%E2%80%93%20WegeDex">support@dexware.app</a></p>
+    <p class="muted">Použijte prosím e-mailovou adresu, se kterou jste účet založili, abychom mohli přiřadit vaši totožnost.</p>
+
+    <h2>Které údaje se smažou</h2>
+    <ul>
+      <li>váš uživatelský účet a vaše přihlašovací údaje (e-mailová adresa),</li>
+      <li>údaje o vaší firmě a váš kód doporučení,</li>
+      <li>vaše úseky včetně kontrolních položek a fotografií,</li>
+      <li>vaše kontroly včetně stavu, razítka GPS a fotografií, nahlášené závady a zaznamenané kontrolní jízdy,</li>
+      <li>všechny odkazy pro čtení k vašim úsekům (poté už nezobrazují žádné údaje).</li>
+    </ul>
+    <p><strong>Jako člen týmu</strong> smažete pouze svůj uživatelský účet, své přihlašovací údaje a své členství ve firmě. Co jste tam zaznamenali (kontroly, kontrolní jízdy, nahlášené závady, fotografie a razítka GPS), zůstává firmě jako součást její dokumentace, se zadaným jménem. S účtem to pak už není propojeno.</p>
+
+    <h2>Údaje, které se případně uchovávají</h2>
+    <p>Pokud existují zákonné povinnosti uchovávání, mohou být jednotlivé údaje uchovány až do uplynutí příslušné lhůty a blokovány pro jiné účely. V protokolu programu doporučení zůstávají bez jmen a e-mailových adres pouze identifikátory připsaných doporučení, aby nedošlo k dvojímu připsání. Doklady o nákupu spravují obchody s aplikacemi na vlastní odpovědnost. Údaje uložené lokálně ve vašem zařízení odstraníte navíc odinstalováním aplikace.</p>
+
+    <h2>Doba vyřízení</h2>
+    <p>Smazání v aplikaci: okamžitě. Žádosti zaslané e-mailem vyřizujeme bez prodlení, nejpozději do <strong>30 dnů</strong> od přijetí a potvrzení.</p>
+<p class="zurueck"><a href="/">← Zpět na úvodní stránku</a></p>
+<nav class="langs" aria-label="Jazyk"><a href="/konto-loeschung.html" hreflang="de" lang="de">Deutsch</a><a href="/en/delete-account.html" hreflang="en" lang="en">English</a><a href="/fr/delete-account.html" hreflang="fr" lang="fr">Français</a><a href="/it/delete-account.html" hreflang="it" lang="it">Italiano</a><a href="/nl/delete-account.html" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/delete-account.html" hreflang="pl" lang="pl">Polski</a><span lang="cs" aria-current="page">Čeština</span><a href="/hu/delete-account.html" hreflang="hu" lang="hu">Magyar</a><a href="/ro/delete-account.html" hreflang="ro" lang="ro">Română</a><a href="/bg/delete-account.html" hreflang="bg" lang="bg">Български</a><a href="/fi/delete-account.html" hreflang="fi" lang="fi">Suomi</a><a href="/sv/delete-account.html" hreflang="sv" lang="sv">Svenska</a><a href="/nb/delete-account.html" hreflang="nb" lang="nb">Norsk bokmål</a><a href="/da/delete-account.html" hreflang="da" lang="da">Dansk</a></nav>
+  </div>
+</body>
+</html>
