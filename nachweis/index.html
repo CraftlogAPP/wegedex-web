@@ -300,6 +300,13 @@
     const nurMangel = (o) => Boolean(o.run) && !o.condition && !(o.services || []).length;
     const aeltere = ops.slice(shown).filter((o) => !nurMangel(o)).length;
 
+    // Weiter als 100 m vom Abschnitt (App: „weit vom Abschnitt“) nur die Entfernung, kein Häkchen „vor Ort“
+    const ortText = (o) => {
+      if (!o.gps) return '';
+      const weg = o.distance_m == null ? '' : esc(T(`${Math.round(o.distance_m)} m vom Abschnitt`, 'vomAbschnitt', { m: Math.round(o.distance_m) }));
+      return o.distance_m > 100 ? `<span>${weg}</span>` : `<span>✓ ${esc(T('vor Ort', 'vorOrt'))}${weg ? ` (${weg})` : ''}</span>`;
+    };
+
     // Zustand: letzte nicht stornierte Kontrolle mit Zustand + Verlauf (älteste zuerst, höchstens 8)
     const mitZustand = ops.filter((o) => !o.canceled && COND[o.condition]);
     const letzte = mitZustand[0];
@@ -334,7 +341,7 @@
             ${COND[o.condition] ? `<span class="tag ${COND[o.condition][2] === 'ok' ? 'green' : COND[o.condition][2] === 'open' ? 'amber' : 'red'}">${esc(T('Zustand', 'zustand'))} ${esc(o.condition)} · ${esc(COND[o.condition][0])}</span>` : ''}
             ${o.run ? `<span class="tag grey">${esc(T('Kontrollfahrt', 'fahrt'))}</span>` : ''}
             ${o.by ? `<span>${esc(o.by)}</span>` : ''}
-            ${o.gps ? `<span>✓ ${esc(T('vor Ort', 'vorOrt'))}${o.distance_m != null ? ` (${esc(T(`${Math.round(o.distance_m)} m vom Abschnitt`, 'vomAbschnitt', { m: Math.round(o.distance_m) }))})` : ''}</span>` : ''}
+            ${ortText(o)}
             ${o.ended_at ? `<span>${esc(T(`bis ${fmtTime(o.ended_at)}`, 'bis', { zeit: fmtTime(o.ended_at) }))}</span>` : ''}
             ${photos(o.photos)}
             ${o.canceled ? `<span class="tag red">${esc(T('storniert', 'storniert'))}${o.cancel_reason ? ': ' + esc(o.cancel_reason) : ''}</span>` : ''}
