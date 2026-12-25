@@ -25,7 +25,7 @@
  "letzte90": "Inspektioner i de seneste 90 dage",
  "aeltere": "Vis ældre inspektioner ({n})",
  "grenzeKontrollen": "Der vises højst de {n} nyeste inspektioner.",
- "grenzeMaengel": "Der vises højst de {n} senest meldte mangler.",
+ "grenzeMaengel": "Der vises højst de {n} senest indberettede mangler.",
  "behobene": "Udbedrede mangler ({n})",
  "bis": "til {zeit}",
  "fristSeit": "Frist overskredet siden {tag}",
