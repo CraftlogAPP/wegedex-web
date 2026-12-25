@@ -308,7 +308,13 @@
     };
 
     // Zustand: letzte nicht stornierte Kontrolle mit Zustand + Verlauf (älteste zuerst, höchstens 8)
-    const mitZustand = ops.filter((o) => !o.canceled && COND[o.condition]);
+    // Gleiche Startzeit in einer Kontrollfahrt (nach einem Abbruch noch einmal gespeichert): eine Kontrolle, der schlechtere Zustand gilt.
+    // Dieselbe Regel wie in der App (lib/zustand.ts)
+    const RANG = { C: 0, B: 1, A: 2 };
+    const zeit = (o) => Date.parse(o.started_at);
+    const mitZustand = ops.filter((o) => !o.canceled && COND[o.condition])
+      .sort((a, b) => zeit(b) - zeit(a) || RANG[a.condition] - RANG[b.condition])
+      .filter((o, i, alle) => !(i && o.run && alle[i - 1].run && zeit(alle[i - 1]) === zeit(o)));
     const letzte = mitZustand[0];
     const zstHtml = letzte ? `
       <div class="zst"><span class="big ${COND[letzte.condition][2]}">${esc(letzte.condition)}</span>
