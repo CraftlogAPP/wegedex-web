@@ -24,6 +24,8 @@
  "keineKontrollen": "No inspections in the last 90 days.",
  "letzte90": "Inspections in the last 90 days",
  "aeltere": "Show older inspections ({n})",
+ "grenzeKontrollen": "At most the {n} most recent inspections are shown.",
+ "grenzeMaengel": "At most the {n} most recently reported defects are shown.",
  "behobene": "Fixed defects ({n})",
  "bis": "until {zeit}",
  "fristSeit": "Overdue since {tag}",
@@ -55,6 +57,7 @@
  "ueberfaellig": "overdue since {tag}",
  "fristBis": "Deadline {tag}",
  "foto": "Photo",
+ "fotosTeil": "Photos: {da} of {alle} shown",
  "fotos": {
   "one": "{n} photo",
   "other": "{n} photos"

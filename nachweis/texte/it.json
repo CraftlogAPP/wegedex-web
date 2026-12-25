@@ -24,6 +24,8 @@
  "keineKontrollen": "Nessuna ispezione negli ultimi 90 giorni.",
  "letzte90": "Ispezioni degli ultimi 90 giorni",
  "aeltere": "Mostra ispezioni precedenti ({n})",
+ "grenzeKontrollen": "Sono mostrate al massimo le {n} ispezioni più recenti.",
+ "grenzeMaengel": "Sono mostrati al massimo i {n} difetti segnalati più di recente.",
  "behobene": "Difetti risolti ({n})",
  "bis": "fino alle {zeit}",
  "fristSeit": "Scadenza superata dal {tag}",
@@ -55,6 +57,7 @@
  "ueberfaellig": "in ritardo dal {tag}",
  "fristBis": "Scadenza: {tag}",
  "foto": "Foto",
+ "fotosTeil": "Foto: {da} di {alle} mostrate",
  "fotos": {
   "one": "{n} foto",
   "other": "{n} foto"

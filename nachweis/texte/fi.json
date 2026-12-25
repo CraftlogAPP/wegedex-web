@@ -24,6 +24,8 @@
  "keineKontrollen": "Ei tarkastuksia viimeisten 90 päivän aikana.",
  "letzte90": "Viimeisten 90 päivän tarkastukset",
  "aeltere": "Näytä vanhempia tarkastuksia ({n})",
+ "grenzeKontrollen": "Näytetään enintään {n} uusinta tarkastusta.",
+ "grenzeMaengel": "Näytetään enintään {n} viimeksi ilmoitettua vikaa.",
  "behobene": "Korjatut viat ({n})",
  "bis": "{zeit} asti",
  "fristSeit": "Määräaika umpeutunut {tag}",
@@ -55,6 +57,7 @@
  "ueberfaellig": "myöhässä {tag} alkaen",
  "fristBis": "Määräaika {tag}",
  "foto": "Kuva",
+ "fotosTeil": "Kuvat: näytetään {da}/{alle}",
  "fotos": {
   "one": "{n} kuva",
   "other": "{n} kuvaa"

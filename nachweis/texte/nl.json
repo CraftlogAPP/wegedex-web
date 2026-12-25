@@ -24,6 +24,8 @@
  "keineKontrollen": "Geen inspecties in de afgelopen 90 dagen.",
  "letzte90": "Inspecties van de afgelopen 90 dagen",
  "aeltere": "Oudere inspecties tonen ({n})",
+ "grenzeKontrollen": "Er worden hoogstens de {n} nieuwste inspecties getoond.",
+ "grenzeMaengel": "Er worden hoogstens de {n} laatst gemelde gebreken getoond.",
  "behobene": "Verholpen gebreken ({n})",
  "bis": "tot {zeit}",
  "fristSeit": "Termijn overschreden sinds {tag}",
@@ -55,6 +57,7 @@
  "ueberfaellig": "achterstallig sinds {tag}",
  "fristBis": "Termijn tot {tag}",
  "foto": "Foto",
+ "fotosTeil": "Foto’s: {da} van {alle} getoond",
  "fotos": {
   "one": "{n} foto",
   "other": "{n} foto’s"

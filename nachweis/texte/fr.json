@@ -24,6 +24,8 @@
  "keineKontrollen": "Aucun contrôle au cours des 90 derniers jours.",
  "letzte90": "Contrôles des 90 derniers jours",
  "aeltere": "Afficher les contrôles plus anciens ({n})",
+ "grenzeKontrollen": "Affichage limité aux {n} contrôles les plus récents.",
+ "grenzeMaengel": "Affichage limité aux {n} défauts signalés le plus récemment.",
  "behobene": "Défauts corrigés ({n})",
  "bis": "jusqu’à {zeit}",
  "fristSeit": "Échéance dépassée depuis le {tag}",
@@ -55,6 +57,7 @@
  "ueberfaellig": "en retard depuis le {tag}",
  "fristBis": "Échéance : {tag}",
  "foto": "Photo",
+ "fotosTeil": "Photos : {da} sur {alle} affichées",
  "fotos": {
   "one": "{n} photo",
   "other": "{n} photos"

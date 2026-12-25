@@ -24,6 +24,8 @@
  "keineKontrollen": "Nicio inspecție în ultimele 90 de zile.",
  "letzte90": "Inspecții din ultimele 90 de zile",
  "aeltere": "Afișați inspecții mai vechi ({n})",
+ "grenzeKontrollen": "Sunt afișate cel mult cele mai recente {n} de inspecții.",
+ "grenzeMaengel": "Sunt afișate cel mult ultimele {n} de defecte raportate.",
  "behobene": "Defecte remediate ({n})",
  "bis": "până la {zeit}",
  "fristSeit": "Termen depășit din {tag}",
@@ -55,6 +57,7 @@
  "ueberfaellig": "întârziat din {tag}",
  "fristBis": "Termen până la {tag}",
  "foto": "Foto",
+ "fotosTeil": "Fotografii: {da} din {alle} afișate",
  "fotos": {
   "one": "{n} fotografie",
   "few": "{n} fotografii",

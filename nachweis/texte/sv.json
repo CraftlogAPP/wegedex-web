@@ -24,6 +24,8 @@
  "keineKontrollen": "Inga inspektioner de senaste 90 dagarna.",
  "letzte90": "Inspektioner de senaste 90 dagarna",
  "aeltere": "Visa äldre inspektioner ({n})",
+ "grenzeKontrollen": "Högst de {n} senaste inspektionerna visas.",
+ "grenzeMaengel": "Högst de {n} senast rapporterade bristerna visas.",
  "behobene": "Åtgärdade brister ({n})",
  "bis": "till {zeit}",
  "fristSeit": "Tidsfristen överskriden sedan {tag}",
@@ -55,6 +57,7 @@
  "ueberfaellig": "försenad sedan {tag}",
  "fristBis": "Tidsfrist till {tag}",
  "foto": "Foto",
+ "fotosTeil": "Foton: {da} av {alle} visas",
  "fotos": {
   "one": "{n} foto",
   "other": "{n} foton"

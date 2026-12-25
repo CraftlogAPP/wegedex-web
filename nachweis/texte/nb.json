@@ -24,6 +24,8 @@
  "keineKontrollen": "Ingen kontroller de siste 90 dagene.",
  "letzte90": "Kontroller de siste 90 dagene",
  "aeltere": "Vis eldre kontroller ({n})",
+ "grenzeKontrollen": "Det vises høyst de {n} nyeste kontrollene.",
+ "grenzeMaengel": "Det vises høyst de {n} sist meldte avvikene.",
  "behobene": "Utbedrede avvik ({n})",
  "bis": "til {zeit}",
  "fristSeit": "Frist overskredet siden {tag}",
@@ -55,6 +57,7 @@
  "ueberfaellig": "forfalt siden {tag}",
  "fristBis": "Frist: {tag}",
  "foto": "Bilde",
+ "fotosTeil": "Bilder: {da} av {alle} vises",
  "fotos": {
   "one": "{n} bilde",
   "other": "{n} bilder"

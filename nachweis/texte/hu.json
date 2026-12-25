@@ -24,6 +24,8 @@
  "keineKontrollen": "Az elmúlt 90 napban nem volt ellenőrzés.",
  "letzte90": "Az elmúlt 90 nap ellenőrzései",
  "aeltere": "Régebbi ellenőrzések megjelenítése ({n})",
+ "grenzeKontrollen": "Legfeljebb a {n} legújabb ellenőrzés látható.",
+ "grenzeMaengel": "Legfeljebb a {n} legutóbb bejelentett hiba látható.",
  "behobene": "Kijavított hibák ({n})",
  "bis": "eddig: {zeit}",
  "fristSeit": "Határidő túllépve, {tag} óta",
@@ -55,6 +57,7 @@
  "ueberfaellig": "{tag} óta lejárt",
  "fristBis": "Határidő: {tag}",
  "foto": "Fotó",
+ "fotosTeil": "Fotók: {alle} közül {da} látható",
  "fotos": {
   "one": "{n} fotó",
   "other": "{n} fotó"

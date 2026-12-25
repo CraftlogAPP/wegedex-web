@@ -24,6 +24,8 @@
  "keineKontrollen": "Ingen inspektioner i de seneste 90 dage.",
  "letzte90": "Inspektioner i de seneste 90 dage",
  "aeltere": "Vis ældre inspektioner ({n})",
+ "grenzeKontrollen": "Der vises højst de {n} nyeste inspektioner.",
+ "grenzeMaengel": "Der vises højst de {n} senest meldte mangler.",
  "behobene": "Udbedrede mangler ({n})",
  "bis": "til {zeit}",
  "fristSeit": "Frist overskredet siden {tag}",
@@ -55,6 +57,7 @@
  "ueberfaellig": "forfalden siden {tag}",
  "fristBis": "Frist {tag}",
  "foto": "Foto",
+ "fotosTeil": "Fotos: {da} af {alle} vist",
  "fotos": {
   "one": "{n} foto",
   "other": "{n} fotos"

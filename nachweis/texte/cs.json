@@ -24,6 +24,8 @@
  "keineKontrollen": "Za posledních 90 dní žádné kontroly.",
  "letzte90": "Kontroly za posledních 90 dní",
  "aeltere": "Zobrazit starší kontroly ({n})",
+ "grenzeKontrollen": "Zobrazuje se nejvýše {n} nejnovějších kontrol.",
+ "grenzeMaengel": "Zobrazuje se nejvýše {n} naposledy nahlášených závad.",
  "behobene": "Odstraněné závady ({n})",
  "bis": "do {zeit}",
  "fristSeit": "Termín překročen od {tag}",
@@ -55,6 +57,7 @@
  "ueberfaellig": "po termínu od {tag}",
  "fristBis": "Termín do {tag}",
  "foto": "Foto",
+ "fotosTeil": "Fotky: zobrazeno {da} z {alle}",
  "fotos": {
   "one": "{n} fotka",
   "few": "{n} fotky",

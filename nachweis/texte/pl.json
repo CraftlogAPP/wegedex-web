@@ -24,6 +24,8 @@
  "keineKontrollen": "Brak kontroli w ostatnich 90 dniach.",
  "letzte90": "Kontrole z ostatnich 90 dni",
  "aeltere": "Pokaż starsze kontrole ({n})",
+ "grenzeKontrollen": "Wyświetlanych jest najwyżej {n} najnowszych kontroli.",
+ "grenzeMaengel": "Wyświetlanych jest najwyżej {n} ostatnio zgłoszonych usterek.",
  "behobene": "Usunięte usterki ({n})",
  "bis": "do {zeit}",
  "fristSeit": "Po terminie od {tag}",
@@ -55,6 +57,7 @@
  "ueberfaellig": "zaległe od {tag}",
  "fristBis": "Termin do {tag}",
  "foto": "Zdjęcie",
+ "fotosTeil": "Zdjęcia: pokazano {da} z {alle}",
  "fotos": {
   "one": "{n} zdjęcie",
   "few": "{n} zdjęcia",
