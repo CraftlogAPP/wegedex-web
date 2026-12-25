@@ -296,8 +296,8 @@
       return arr.length ? `<span>📷 ${arr.length} ${arr.length === 1 ? 'Foto' : 'Fotos'}${cap ? ' ' + esc(cap.toLowerCase()) : ''}</span>` : '';
     };
 
-    // Eintrag einer Kontrollfahrt, der nur einen Mangel meldet (App ab 1.0.6, lib/kontrollfahrt.ts nurMangel): keine Kontrolle
-    const nurMangel = (o) => Boolean(o.run) && !o.condition && !(o.services || []).length;
+    // Eintrag, der nur einen Mangel meldet: keine Kontrolle. Der Server sagt es (defect_only); fehlt das Feld, gilt es nur in einer Kontrollfahrt (App ab 1.0.6)
+    const nurMangel = (o) => (typeof o.defect_only === 'boolean' ? o.defect_only : Boolean(o.run) && !o.condition && !(o.services || []).length);
     const aeltere = ops.slice(shown).filter((o) => !nurMangel(o)).length;
 
     // Weiter als 100 m vom Abschnitt (App: „weit vom Abschnitt“) nur die Entfernung, kein Häkchen „vor Ort“
@@ -319,7 +319,7 @@
     const zstHtml = letzte ? `
       <div class="zst"><span class="big ${COND[letzte.condition][2]}">${esc(letzte.condition)}</span>
         <div><div class="l">${esc(COND[letzte.condition][0])}</div>
-        <div class="m">${esc(COND[letzte.condition][1])} · ${esc(T(`bei der Kontrolle am ${fmtDate(dayKey(letzte.started_at))}`, 'beiKontrolle', { tag: fmtDate(dayKey(letzte.started_at)) }))}</div></div></div>
+        <div class="m">${esc(COND[letzte.condition][1])} · ${esc(nurMangel(letzte) ? T(`gemeldet ${fmtDate(dayKey(letzte.started_at))}`, 'gemeldet', { tag: fmtDate(dayKey(letzte.started_at)) }) : T(`bei der Kontrolle am ${fmtDate(dayKey(letzte.started_at))}`, 'beiKontrolle', { tag: fmtDate(dayKey(letzte.started_at)) }))}</div></div></div>
       ${mitZustand.length > 1 ? `<div class="hist" aria-label="${esc(T('Zustand im Verlauf', 'verlauf'))}">${mitZustand.slice(0, 8).reverse().map((o) =>
         `<span class="${COND[o.condition][2]}">${esc(o.condition)} · ${esc(fmtKurz(dayKey(o.started_at)))}</span>`).join('')}</div>` : ''}`
       : `<p class="empty">${esc(T('Im Zeitraum noch kein Zustand erfasst.', 'keinZustand'))}</p>`;
