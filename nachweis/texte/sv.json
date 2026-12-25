@@ -47,6 +47,7 @@
  "offene": "Öppna brister ({n})",
  "keineOffenen": "Inga öppna brister",
  "ohnePunkt": "Inspektion på plats",
+ "nurMangel": "Brist rapporterad",
  "fahrt": "Inspektionskörning",
  "vomAbschnitt": "{m} m från objektet",
  "storniert": "makulerad",

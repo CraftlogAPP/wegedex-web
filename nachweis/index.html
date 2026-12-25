@@ -296,6 +296,10 @@
       return arr.length ? `<span>📷 ${arr.length} ${arr.length === 1 ? 'Foto' : 'Fotos'}${cap ? ' ' + esc(cap.toLowerCase()) : ''}</span>` : '';
     };
 
+    // Eintrag einer Kontrollfahrt, der nur einen Mangel meldet (App ab 1.0.6, lib/kontrollfahrt.ts nurMangel): keine Kontrolle
+    const nurMangel = (o) => Boolean(o.run) && !o.condition && !(o.services || []).length;
+    const aeltere = ops.slice(shown).filter((o) => !nurMangel(o)).length;
+
     // Zustand: letzte nicht stornierte Kontrolle mit Zustand + Verlauf (älteste zuerst, höchstens 8)
     const mitZustand = ops.filter((o) => !o.canceled && COND[o.condition]);
     const letzte = mitZustand[0];
@@ -320,11 +324,12 @@
       if (!g || g.k !== k) groups.push((g = { k, label: fmtDay(o.started_at), items: [], first: i }));
       g.items.push({ o, i });
     });
-    const opHtml = groups.length ? groups.map((g) => `<div class="${g.first >= shown ? 'spaeter' : ''}"><div class="day">${esc(g.label)}</div><div class="card">${g.items.map(({ o, i }) => `
+    const keineHtml = `<div class="card"><p class="empty">${esc(T('In den letzten 90 Tagen noch keine Kontrollen.', 'keineKontrollen'))}</p></div>`;
+    const opHtml = (ops.every(nurMangel) ? keineHtml : '') + groups.map((g) => `<div class="${g.first >= shown ? 'spaeter' : ''}"><div class="day">${esc(g.label)}</div><div class="card">${g.items.map(({ o, i }) => `
       <div class="op ${o.canceled ? 'canceled' : ''}${i >= shown ? ' spaeter' : ''}">
         <div class="t">${esc(fmtTime(o.started_at))}</div>
         <div>
-          <div class="s">${esc((o.services || []).map(punktName).join(' · ') || T('Kontrolle vor Ort', 'ohnePunkt'))}</div>
+          <div class="s">${esc((o.services || []).map(punktName).join(' · ') || (nurMangel(o) ? T('Mangel gemeldet', 'nurMangel') : T('Kontrolle vor Ort', 'ohnePunkt')))}</div>
           <div class="m">
             ${COND[o.condition] ? `<span class="tag ${COND[o.condition][2] === 'ok' ? 'green' : COND[o.condition][2] === 'open' ? 'amber' : 'red'}">${esc(T('Zustand', 'zustand'))} ${esc(o.condition)} · ${esc(COND[o.condition][0])}</span>` : ''}
             ${o.run ? `<span class="tag grey">${esc(T('Kontrollfahrt', 'fahrt'))}</span>` : ''}
@@ -336,7 +341,7 @@
           </div>
           ${o.notes ? `<div class="note">${esc(notiz(o.notes))}</div>` : ''}
         </div>
-      </div>`).join('')}</div></div>`).join('') : `<div class="card"><p class="empty">${esc(T('In den letzten 90 Tagen noch keine Kontrollen.', 'keineKontrollen'))}</p></div>`;
+      </div>`).join('')}</div></div>`).join('');
 
     const fristText = (d) => {
       if (!d.due_on || d.status !== 'open') return '';
@@ -384,7 +389,7 @@
       <h2>${esc(T('Kontrollen der letzten 90 Tage', 'letzte90'))}</h2>
       ${grenzeOps}
       ${opHtml}
-      ${ops.length > shown ? `<button class="more" type="button" id="more">${esc(T(`Ältere Kontrollen zeigen (${ops.length - shown})`, 'aeltere', { n: ops.length - shown }))}</button>` : ''}
+      ${ops.length > shown ? `<button class="more" type="button" id="more">${esc(T(`Ältere Kontrollen zeigen (${aeltere})`, 'aeltere', { n: aeltere }).replace(' (0)', ''))}</button>` : ''}
       ${foot()}`;
     const more = document.getElementById('more');
     if (more) more.addEventListener('click', () => { shown += 30; render(v, demo); });

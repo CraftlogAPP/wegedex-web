@@ -47,6 +47,7 @@
  "offene": "Avoimet viat ({n})",
  "keineOffenen": "Ei avoimia vikoja",
  "ohnePunkt": "Tarkastus paikan päällä",
+ "nurMangel": "Vika ilmoitettu",
  "fahrt": "Tarkastusajo",
  "vomAbschnitt": "{m} m kohteesta",
  "storniert": "mitätöity",

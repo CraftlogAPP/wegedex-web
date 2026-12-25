@@ -47,6 +47,7 @@
  "offene": "Åpne avvik ({n})",
  "keineOffenen": "Ingen åpne avvik",
  "ohnePunkt": "Kontroll på stedet",
+ "nurMangel": "Avvik meldt",
  "fahrt": "Kontrollkjøring",
  "vomAbschnitt": "{m} m fra strekningen",
  "storniert": "annullert",

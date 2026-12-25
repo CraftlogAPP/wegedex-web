@@ -47,6 +47,7 @@
  "offene": "Open defects ({n})",
  "keineOffenen": "No open defects",
  "ohnePunkt": "On-site inspection",
+ "nurMangel": "Defect reported",
  "fahrt": "Inspection drive",
  "vomAbschnitt": "{m} m from the section",
  "storniert": "cancelled",
