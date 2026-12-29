@@ -103,3 +103,4 @@ html.dxu-recht :is(p, li, h1, h2, h3, strong, td, th) { color: #111 !important; 
 .dxu-mitleiste :is(body > .wrap, .dxu-text, body > main > .wrap, body > div > .wrap) { transform: none !important; }
 html:is(.dxu-rat, .dxu-recht, .dxu-uebersicht) body :not(.pt-sheet, .pt-sheet *) { background: none !important; color: #111 !important; border-color: #c9ccd3 !important; box-shadow: none !important; animation: none !important; opacity: 1 !important; }
 }
+html.dxu-recht :is(p, li, td) { overflow-wrap: break-word; }
