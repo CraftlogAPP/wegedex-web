@@ -1,0 +1,50 @@
+# WegeDex
+
+> WegeDex ist eine App von Dexware. Straßen, Wege und Brücken kontrollieren und belegen: Zustand A/B/C, Mängel mit Foto und Frist, Kontrollfahrt mit GPS, PDF-Nachweis. Gratis für 3 Abschnitte. Android-App bei Google Play. Pro 14,99 € im Monat oder 79,99 € im Jahr.
+
+Sachliche Kurzinfo für Sprachmodelle und Suchdienste. Maßgeblich sind die Angaben auf https://wegedex.dexware.app/. Anbieter: Dexware (https://dexware.app/), Kontakt: support@dexware.app.
+
+## Was WegeDex macht
+
+- Abschnitte und Heute: Straße, Gehweg, Radweg, Güterweg, Brücke oder Steg, Platz oder Parkplatz, mit Kontrollpunkten aus Vorlagen oder eigenen. „Heute“ zeigt überfällig, heute fällig und die nächsten 14 Tage, auf Wunsch mit Erinnerung am Morgen.
+- Mängel mit Frist: Schlagloch, Riss, Kanaldeckel, Bankett, Verkehrszeichen, Bewuchs, Geländer: mit Foto und GPS-Punkt. Gefahr, bald beheben oder beobachten. Bei Gefahr fragt WegeDex, ob die Stelle abgesichert ist, behoben wird mit Foto „nachher“.
+- Kontrollfahrt mit GPS-Spur: Strecke abfahren, Mängel unterwegs mit einem Tipp melden, am Ende den Zustand je Abschnitt bestätigen. Ohne Netz wartet alles am Handy und geht mit der echten Uhrzeit raus. Auch in der Gratis-Version.
+
+## Für wen
+
+Für Gemeinden, Bauhöfe & Wegehalter.
+
+## Preise
+
+- Gratis (für immer): 3 Abschnitte und 1 Strecke mit allen Grundfunktionen; Kontrollen, Mängel und Kontrollfahrten; PDF-Nachweis mit Hinweis „Erstellt mit WegeDex“
+- Pro: 14,99 € im Monat oder 79,99 € pro Jahr. Enthält: Unbegrenzt Abschnitte und Strecken; Bauhof-Team bis 20 Mitarbeiter, ein Abo für alle; Lese-Link fürs Gemeindeamt; Eigenes Logo im PDF
+- Stufen nach Teamgröße (ein Abo pro Gemeinde oder Betrieb, Mitarbeiter treten per Team-Code bei und brauchen kein eigenes Abo):
+  - Pro (bis 20 Mitarbeiter): 14,99 € im Monat · 79,99 € im Jahr
+  - Team (bis 50 Mitarbeiter): 24,99 € im Monat · 119,99 € im Jahr
+  - Team XL (bis 100 Mitarbeiter): 34,99 € im Monat · 159,99 € im Jahr
+  - Kommunal (über 100 Mitarbeiter): Angebot · auf Rechnung
+- Preise inkl. MwSt., Abo jederzeit kündbar.
+
+## Kurz beantwortet
+
+- Wie oft muss eine Gemeindestraße kontrolliert werden? Kein Gesetz nennt eine feste Frist. Wie oft kontrolliert wird, legt der Straßenerhalter nach Bedeutung und Verkehr fest, dazu nach Unwettern; die Werte in WegeDex sind Vorschläge. Für Brücken und Stege nennt in Österreich die RVS 13.03.11 eine laufende Überwachung mindestens alle 4 Monate und nach Starkregen.
+- Was steht im PDF-Kontrollnachweis? Je Abschnitt und Zeitraum (letzte 12 Monate, dieses Jahr, Vorjahr oder frei gewählt): alle Kontrollen mit Datum, Uhrzeit, Person und Zustand A/B/C, je Kontrollpunkt die letzte Kontrolle und die nächste Fälligkeit, Mängel mit Dringlichkeit, Frist, Absicherung und Fotos sowie der Prüfcode.
+- Wird der Bauhof geortet? Nein, es gibt keine Dauer-Ortung. Der Standort wird nur in dem Moment erfasst, in dem jemand eine Kontrolle oder einen Mangel speichert, und nur mit Erlaubnis. Einzige Ausnahme: eine Kontrollfahrt, die man selbst startet, zeichnet den Weg bis „Fahrt beenden“ auf.
+- Ist WegeDex ein Straßenkataster? Nein. WegeDex belegt Kontrollen und Mängel. Bauplanung, Kostenschätzung oder ein Kataster mit allen Straßenachsen ersetzt es nicht. Abschnitte legst du so an, wie ihr kontrolliert: eine Straße, ein Gehweg, eine Brücke.
+- Und im Winter? Für Räumen und Streuen gibt es WinterDex mit derselben Bedienung: Einsatz mit Uhrzeit, Standort, Wetterlage und Foto, Strecken mit GPS-Spur, PDF-Nachweis.
+- Alle Antworten: https://wegedex.dexware.app/#faq
+
+## Seiten
+
+- [Startseite](https://wegedex.dexware.app/): Funktionen, Preise, häufige Fragen
+- [Preise](https://wegedex.dexware.app/#preise): Gratis, Pro und Stufen nach Teamgröße
+- [Häufige Fragen](https://wegedex.dexware.app/#faq)
+- [Google Play](https://play.google.com/store/apps/details?id=com.wegedex.app): Android-App
+- [Dexware](https://dexware.app/): alle Apps von Dexware
+
+## Rechtliches
+
+- [Impressum](https://wegedex.dexware.app/impressum.html)
+- [Datenschutz](https://wegedex.dexware.app/datenschutz.html)
+- [AGB](https://wegedex.dexware.app/agb.html)
+- [AVV](https://wegedex.dexware.app/avv.html)
